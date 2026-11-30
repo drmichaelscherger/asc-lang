@@ -1,0 +1,87 @@
+        include 1a00 
+         shape_ a100 4096,1,1 1,0,0 
+           main 1800 GO 
+          ident 6500 
+          temp_ 6b11 STMP$ 48 0 0 16 CS$ 
+         entry_ 6f00 STMP$ 
+          temp_ 6b21 SFTMP$ 61 0 8 24 CS$ 
+         entry_ 6f00 SFTMP$ 
+          decl_ 6111 OUTBF$ 7200 0 0 16 CS$ 
+         entry_ 6f00 OUTBF$ 
+          decl_ 6112 STACK$ 32 0 0 32 CS$ 
+         entry_ 6f00 STACK$ 
+          decl_ 6111 host_stack$ 1 0 0 16 CS$ 
+         entry_ 6f00 host_stack$ 
+          temp_ 6b12 IPTMP$ 16 16 0 16 CS$ 
+          temp_ 6b22 RPTMP$ 15 32 8 24 CS$ 
+          temp_ 6b32 LPTMP$ 17 1 0 1 CS$ 
+          temp_ 6b42 LITMP$ 5 32 0 32 CS$ 
+          decl_ 6132 TRUE$ 1 1 0 1 CS$ 
+          decl_ 6132 FALSE$ 1 1 0 1 CS$ 
+          decl_ 6132 IOMASK 1 1 0 1 CS$ 
+          decl_ 6115 C10D$ 1 10 0 16 
+         entry_ 6f00 C10D$ 
+          decl_ 6115 C8D$ 1 8 0 16 
+         entry_ 6f00 C8D$ 
+          decl_ 6115 C2D$ 1 2 0 16 
+         entry_ 6f00 C2D$ 
+          decl_ 6115 C1D$ 1 1 0 16 
+         entry_ 6f00 C1D$ 
+          decl_ 6115 C0D$ 1 0 0 16 
+         entry_ 6f00 C0D$ 
+          decl_ 6115 C16D$ 1 16 0 16 
+         entry_ 6f00 C16D$ 
+          decl_ 6115 C48D$ 1 48 0 16 
+         entry_ 6f00 C48D$ 
+          decl_ 6115 C45D$ 1 45 0 16 
+         entry_ 6f00 C45D$ 
+          decl_ 6115 C32D$ 1 32 0 16 
+         entry_ 6f00 C32D$ 
+          decl_ 6132 THEM 1 1 0 1 CS$ 
+          decl_ 6112 LEX$ 1 96 0 96 CS$ 
+          decl_ 6112 LEX_VAL$ 1 96 0 96 CS$ 
+          decl_ 6132 LEX_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 GLOBAL_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 THEIR 1 1 0 1 CS$ 
+          decl_ 6132 ITS 1 1 0 1 CS$ 
+          decl_ 6132 THE 1 1 0 1 CS$ 
+          decl_ 6132 AN 1 1 0 1 CS$ 
+          decl_ 6132 A 1 1 0 1 CS$ 
+          decl_ 6132 @ 1 1 0 1 CS$ 
+          decl_ 6111 PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 PA_PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 SC_PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 HANDLE$ 2 0 0 16 CS$ 
+          decl_ 6112 ST 1 16 0 16 CS$ 
+          decl_ 6132 IMAGE 1 1 0 1 CS$ 
+      clr_array 6600 
+         alloc_ 3a0c THE 
+     init_stack 6700 
+   beg_of_stmt  1c00 4 0 
+          decl_ 6165 CgoS$ 1 go 0 16 
+          decl_ 6165 CdatS$ 1 dat 0 24 
+          decl_ 6115 INPT$ 1 4 0 16 
+          open_ 7b00 CgoS$ CdatS$ INPT$ HANDLE$,C0D$ HANDLE$,C1D$ 
+          load_ c900 HANDLE$,C0D$ IMAGE 
+         close_ 7c00 HANDLE$,C0D$ 
+   beg_of_stmt  1c00 5 0 
+       print_nl 5800 SYSOT 
+          dump_ 8732 SYSOT IMAGE CS$ 
+       print_nl 5800 SYSOT 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 6 0 
+       print_nl 5800 SYSOT 
+          dump_ 8712 SYSOT ST CS$ 
+       print_nl 5800 SYSOT 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 7 0 
+          decl_ 6165 CoutS$ 1 out 0 24 
+          decl_ 6115 OTPT$ 1 2 0 16 
+          open_ 7b00 CgoS$ CoutS$ OTPT$ HANDLE$,C0D$ HANDLE$,C1D$ 
+         store_ ca00 HANDLE$,C0D$ IMAGE 
+         close_ 7c00 HANDLE$,C0D$ 
+   beg_of_stmt  1c00 8 0 
+         label_ 6800 $EXIT$ 
+          stop_ 6c00 
+        endmain 7400 GO 
+

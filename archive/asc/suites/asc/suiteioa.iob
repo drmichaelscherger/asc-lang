@@ -1,0 +1,475 @@
+        include 1a00 
+         shape_ a100 4096,1,1 1,0,0 
+           main 1800 SUITEIOA 
+          ident 6500 
+          temp_ 6b11 STMP$ 48 0 0 16 CS$ 
+         entry_ 6f00 STMP$ 
+          temp_ 6b21 SFTMP$ 61 0 8 24 CS$ 
+         entry_ 6f00 SFTMP$ 
+          decl_ 6111 OUTBF$ 7200 0 0 16 CS$ 
+         entry_ 6f00 OUTBF$ 
+          decl_ 6112 STACK$ 32 0 0 32 CS$ 
+         entry_ 6f00 STACK$ 
+          decl_ 6111 host_stack$ 1 0 0 16 CS$ 
+         entry_ 6f00 host_stack$ 
+          temp_ 6b12 IPTMP$ 16 16 0 16 CS$ 
+          temp_ 6b22 RPTMP$ 15 32 8 24 CS$ 
+          temp_ 6b32 LPTMP$ 17 1 0 1 CS$ 
+          temp_ 6b42 LITMP$ 5 32 0 32 CS$ 
+          decl_ 6132 TRUE$ 1 1 0 1 CS$ 
+          decl_ 6132 FALSE$ 1 1 0 1 CS$ 
+          decl_ 6132 IOMASK 1 1 0 1 CS$ 
+          decl_ 6115 C10D$ 1 10 0 16 
+         entry_ 6f00 C10D$ 
+          decl_ 6115 C8D$ 1 8 0 16 
+         entry_ 6f00 C8D$ 
+          decl_ 6115 C2D$ 1 2 0 16 
+         entry_ 6f00 C2D$ 
+          decl_ 6115 C1D$ 1 1 0 16 
+         entry_ 6f00 C1D$ 
+          decl_ 6115 C0D$ 1 0 0 16 
+         entry_ 6f00 C0D$ 
+          decl_ 6115 C16D$ 1 16 0 16 
+         entry_ 6f00 C16D$ 
+          decl_ 6115 C48D$ 1 48 0 16 
+         entry_ 6f00 C48D$ 
+          decl_ 6115 C45D$ 1 45 0 16 
+         entry_ 6f00 C45D$ 
+          decl_ 6115 C32D$ 1 32 0 16 
+         entry_ 6f00 C32D$ 
+          decl_ 6132 THEM 1 1 0 1 CS$ 
+          decl_ 6112 LEX$ 1 96 0 96 CS$ 
+          decl_ 6112 LEX_VAL$ 1 96 0 96 CS$ 
+          decl_ 6132 LEX_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 GLOBAL_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 THEIR 1 1 0 1 CS$ 
+          decl_ 6132 ITS 1 1 0 1 CS$ 
+          decl_ 6132 THE 1 1 0 1 CS$ 
+          decl_ 6132 AN 1 1 0 1 CS$ 
+          decl_ 6132 A 1 1 0 1 CS$ 
+          decl_ 6132 @ 1 1 0 1 CS$ 
+          decl_ 6111 PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 PA_PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 SC_PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 HANDLE$ 2 0 0 16 CS$ 
+          decl_ 6135 TRUE 1 1 0 1 
+          decl_ 6135 FALSE 1 0 0 1 
+        defvar_ 1600 FOOPAC FOOPA 256 0 
+          decl_ 6112 FIRSTI 1 16 0 16 CS$ 
+          decl_ 6112 SECOND 1 16 0 16 CS$ 
+          decl_ 6112 THIRD 1 16 0 16 CS$ 
+          decl_ 6111 NODE 1 0 0 16 CS$ 
+         entry_ 6f00 NODE 
+          decl_ 6111 I 1 0 0 16 CS$ 
+         entry_ 6f00 I 
+          decl_ 6111 J 1 0 0 16 CS$ 
+         entry_ 6f00 J 
+          decl_ 6111 HANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 HANDLE 
+          decl_ 6111 AHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 AHANDLE 
+          decl_ 6111 BHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 BHANDLE 
+          decl_ 6111 CHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 CHANDLE 
+          decl_ 6111 DHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 DHANDLE 
+          decl_ 6111 EHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 EHANDLE 
+          decl_ 6111 FHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 FHANDLE 
+          decl_ 6111 GHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 GHANDLE 
+          decl_ 6111 HHANDLE 2 0 0 16 CS$ 
+         entry_ 6f00 HHANDLE 
+          decl_ 6132 XX 1 1 0 1 CS$ 
+          decl_ 6132 TEST 1 1 0 1 CS$ 
+          decl_ 6132 RESULT 1 1 0 1 CS$ 
+          decl_ 6161 FILE_N 1 0 0 32 CS$ 
+         entry_ 6f00 FILE_N 
+          decl_ 6161 EXPP 1 0 0 8 CS$ 
+         entry_ 6f00 EXPP 
+          decl_ 6111 HOW 1 0 0 16 CS$ 
+         entry_ 6f00 HOW 
+          decl_ 6132 BI 1 1 0 1 CS$ 
+      clr_array 6600 
+         alloc_ 3a0c THE 
+     init_stack 6700 
+   beg_of_stmt  1c00 21 0 
+          decl_ 6115 C4D$ 1 4 0 16 
+         entry_ 6f00 C4D$ 
+          mvsc_ 4711 C4D$ HOW 
+   beg_of_stmt  1c00 22 0 
+          decl_ 6165 CMYFIS$ 1 MYFI 0 32 
+          decl_ 6165 CDAS$ 1 DA 0 16 
+          open_ 7b01 CMYFIS$ CDAS$ HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 HANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 HANDLE,C1D$ 
+   beg_of_stmt  1c00 23 0 
+       beg_read 5a00 SYSOT TEST FIRSTI,SECOND,THIRD, 
+          mvsc_ 4711 C0D$ STMP$+0 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S1 
+        read_ln 5b00 HANDLE,C0D$ STMP$+1 PT$R1 
+         until_ 3601 STMP$+1 PT$E1 
+          read_ 5c12 OUTBF$,C0D$ STMP$+0 16 PT$R1 
+          decl_ 6115 C2400D$ 1 2400 0 16 
+         entry_ 6f00 C2400D$ 
+          read_ 5c12 OUTBF$,C2400D$ STMP$+0 16 PT$R1 
+          decl_ 6115 C4800D$ 1 4800 0 16 
+         entry_ 6f00 C4800D$ 
+          read_ 5c12 OUTBF$,C4800D$ STMP$+0 16 PT$R1 
+            add 111 STMP$+0 C1D$ STMP$+0 
+        endloop 2900 PT$E1 PT$S1 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N1 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F1 PT$N1 
+         endif_ 2701 PT$F1 
+       ioalloc2 5d5c TEST STMP$+0 
+         expand 5e12 OUTBF$,C0D$ FIRSTI C16D$ 
+         input_ 5f12 FIRSTI C16D$ 
+         expand 5e12 OUTBF$,C2400D$ SECOND C16D$ 
+         input_ 5f12 SECOND C16D$ 
+         expand 5e12 OUTBF$,C4800D$ THIRD C16D$ 
+         input_ 5f12 THIRD C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 24 0 
+          mvsc_ 4711 C4D$ HOW 
+   beg_of_stmt  1c00 25 0 
+          decl_ 6165 CMYFAS$ 1 MYFA 0 32 
+          open_ 7b01 CMYFAS$ CDAS$ HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 AHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 AHANDLE,C1D$ 
+   beg_of_stmt  1c00 26 0 
+       beg_read 5a00 SYSOT TEST FIRSTI,SECOND,THIRD, 
+          mvsc_ 4711 C0D$ STMP$+0 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S2 
+        read_ln 5b00 AHANDLE,C0D$ STMP$+1 PT$R2 
+         until_ 3601 STMP$+1 PT$E2 
+          read_ 5c12 OUTBF$,C0D$ STMP$+0 16 PT$R2 
+          read_ 5c12 OUTBF$,C2400D$ STMP$+0 16 PT$R2 
+          read_ 5c12 OUTBF$,C4800D$ STMP$+0 16 PT$R2 
+            add 111 STMP$+0 C1D$ STMP$+0 
+        endloop 2900 PT$E2 PT$S2 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N2 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F2 PT$N2 
+         endif_ 2701 PT$F2 
+       ioalloc2 5d5c TEST STMP$+0 
+         expand 5e12 OUTBF$,C0D$ FIRSTI C16D$ 
+         input_ 5f12 FIRSTI C16D$ 
+         expand 5e12 OUTBF$,C2400D$ SECOND C16D$ 
+         input_ 5f12 SECOND C16D$ 
+         expand 5e12 OUTBF$,C4800D$ THIRD C16D$ 
+         input_ 5f12 THIRD C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 27 0 
+          mvsc_ 4711 C4D$ HOW 
+   beg_of_stmt  1c00 28 0 
+          decl_ 6165 CMYFBS$ 1 MYFB 0 32 
+          open_ 7b01 CMYFBS$ CDAS$ HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 BHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 BHANDLE,C1D$ 
+   beg_of_stmt  1c00 29 0 
+       beg_read 5a00 SYSOT TEST FIRSTI,SECOND,THIRD, 
+          mvsc_ 4711 C0D$ STMP$+0 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S3 
+        read_ln 5b00 BHANDLE,C0D$ STMP$+1 PT$R3 
+         until_ 3601 STMP$+1 PT$E3 
+          read_ 5c12 OUTBF$,C0D$ STMP$+0 16 PT$R3 
+          read_ 5c12 OUTBF$,C2400D$ STMP$+0 16 PT$R3 
+          read_ 5c12 OUTBF$,C4800D$ STMP$+0 16 PT$R3 
+            add 111 STMP$+0 C1D$ STMP$+0 
+        endloop 2900 PT$E3 PT$S3 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N3 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F3 PT$N3 
+         endif_ 2701 PT$F3 
+       ioalloc2 5d5c TEST STMP$+0 
+         expand 5e12 OUTBF$,C0D$ FIRSTI C16D$ 
+         input_ 5f12 FIRSTI C16D$ 
+         expand 5e12 OUTBF$,C2400D$ SECOND C16D$ 
+         input_ 5f12 SECOND C16D$ 
+         expand 5e12 OUTBF$,C4800D$ THIRD C16D$ 
+         input_ 5f12 THIRD C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 30 0 
+          mvsc_ 4711 C4D$ HOW 
+   beg_of_stmt  1c00 31 0 
+          decl_ 6165 CMYFCS$ 1 MYFC 0 32 
+          open_ 7b01 CMYFCS$ CDAS$ HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 CHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 CHANDLE,C1D$ 
+   beg_of_stmt  1c00 32 0 
+       beg_read 5a00 SYSOT TEST FIRSTI,SECOND,THIRD, 
+          mvsc_ 4711 C0D$ STMP$+0 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S4 
+        read_ln 5b00 CHANDLE,C0D$ STMP$+1 PT$R4 
+         until_ 3601 STMP$+1 PT$E4 
+          read_ 5c12 OUTBF$,C0D$ STMP$+0 16 PT$R4 
+          read_ 5c12 OUTBF$,C2400D$ STMP$+0 16 PT$R4 
+          read_ 5c12 OUTBF$,C4800D$ STMP$+0 16 PT$R4 
+            add 111 STMP$+0 C1D$ STMP$+0 
+        endloop 2900 PT$E4 PT$S4 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N4 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F4 PT$N4 
+         endif_ 2701 PT$F4 
+       ioalloc2 5d5c TEST STMP$+0 
+         expand 5e12 OUTBF$,C0D$ FIRSTI C16D$ 
+         input_ 5f12 FIRSTI C16D$ 
+         expand 5e12 OUTBF$,C2400D$ SECOND C16D$ 
+         input_ 5f12 SECOND C16D$ 
+         expand 5e12 OUTBF$,C4800D$ THIRD C16D$ 
+         input_ 5f12 THIRD C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 33 0 
+          mvsc_ 4711 C4D$ HOW 
+   beg_of_stmt  1c00 34 0 
+          decl_ 6165 CMYFDS$ 1 MYFD 0 32 
+          open_ 7b01 CMYFDS$ CDAS$ HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 DHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 DHANDLE,C1D$ 
+   beg_of_stmt  1c00 35 0 
+       beg_read 5a00 SYSOT TEST FIRSTI,SECOND,THIRD, 
+          mvsc_ 4711 C0D$ STMP$+0 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S5 
+        read_ln 5b00 DHANDLE,C0D$ STMP$+1 PT$R5 
+         until_ 3601 STMP$+1 PT$E5 
+          read_ 5c12 OUTBF$,C0D$ STMP$+0 16 PT$R5 
+          read_ 5c12 OUTBF$,C2400D$ STMP$+0 16 PT$R5 
+          read_ 5c12 OUTBF$,C4800D$ STMP$+0 16 PT$R5 
+            add 111 STMP$+0 C1D$ STMP$+0 
+        endloop 2900 PT$E5 PT$S5 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N5 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F5 PT$N5 
+         endif_ 2701 PT$F5 
+       ioalloc2 5d5c TEST STMP$+0 
+         expand 5e12 OUTBF$,C0D$ FIRSTI C16D$ 
+         input_ 5f12 FIRSTI C16D$ 
+         expand 5e12 OUTBF$,C2400D$ SECOND C16D$ 
+         input_ 5f12 SECOND C16D$ 
+         expand 5e12 OUTBF$,C4800D$ THIRD C16D$ 
+         input_ 5f12 THIRD C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 36 0 
+          msg_  1e00 SYSOT firsti= 
+       print_nl 5800 SYSOT 
+          dump_ 8712 SYSOT FIRSTI CS$ 
+       print_nl 5800 SYSOT 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 37 0 
+        fstout_ 6a00 TEST 
+         outpt_ 5412 FIRSTI C16D$ 
+        colapse 5512 OUTBF$,C0D$ STMP$+0 FIRSTI C16D$ 
+         outpt_ 5412 SECOND C16D$ 
+        colapse 5512 OUTBF$,C2400D$ STMP$+0 SECOND C16D$ 
+         outpt_ 5412 THIRD C16D$ 
+        colapse 5512 OUTBF$,C4800D$ STMP$+0 THIRD C16D$ 
+      beg_print 5600 SYSOT TEST FIRSTI,SECOND,THIRD, 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N6 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST. 
+          else_ 2c01 PT$F6 PT$N6 
+         endif_ 2701 PT$F6 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S6 
+             ge a11 STMP$+1 STMP$+0 STMP$+2 
+         until_ 3601 STMP$+2 PT$E6 
+        sprint_ 5712 SYSOT OUTBF$,C0D$ STMP$+1 CS$ 
+      print_del 8a00 SYSOT 
+        sprint_ 5712 SYSOT OUTBF$,C2400D$ STMP$+1 CS$ 
+      print_del 8a00 SYSOT 
+        sprint_ 5712 SYSOT OUTBF$,C4800D$ STMP$+1 CS$ 
+      print_del 8a00 SYSOT 
+       print_nl 5800 SYSOT 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E6 PT$S6 
+       endprint 5900 
+   beg_of_stmt  1c00 38 0 
+          msg_  1e00 SYSOT firsti= 
+       print_nl 5800 SYSOT 
+          dump_ 8712 SYSOT FIRSTI CS$ 
+       print_nl 5800 SYSOT 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 50 0 
+          mvsc_ 4711 C2D$ HOW 
+   beg_of_stmt  1c00 51 0 
+          decl_ 6165 CDDS$ 1 DD 0 16 
+          mvsc_ 4761 CDDS$ EXPP 
+   beg_of_stmt  1c00 52 0 
+          decl_ 6165 CFILES$ 1 FILE 0 32 
+          mvsc_ 4761 CFILES$ FILE_N 
+   beg_of_stmt  1c00 53 0 
+          open_ 7b01 FILE_N EXPP HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 EHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 EHANDLE,C1D$ 
+   beg_of_stmt  1c00 54 0 
+        fstout_ 6a00 TEST 
+         outpt_ 5412 FIRSTI C16D$ 
+        colapse 5512 OUTBF$,C0D$ STMP$+0 FIRSTI C16D$ 
+         outpt_ 5412 SECOND C16D$ 
+        colapse 5512 OUTBF$,C2400D$ STMP$+0 SECOND C16D$ 
+         outpt_ 5412 THIRD C16D$ 
+        colapse 5512 OUTBF$,C4800D$ STMP$+0 THIRD C16D$ 
+      beg_print 5600 EHANDLE,C0D$ TEST FIRSTI,SECOND,THIRD, 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N7 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST. 
+          else_ 2c01 PT$F7 PT$N7 
+         endif_ 2701 PT$F7 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S7 
+             ge a11 STMP$+1 STMP$+0 STMP$+2 
+         until_ 3601 STMP$+2 PT$E7 
+        sprint_ 5712 EHANDLE,C0D$ OUTBF$,C0D$ STMP$+1 CS$ 
+      print_del 8a00 EHANDLE,C0D$ 
+        sprint_ 5712 EHANDLE,C0D$ OUTBF$,C2400D$ STMP$+1 CS$ 
+      print_del 8a00 EHANDLE,C0D$ 
+        sprint_ 5712 EHANDLE,C0D$ OUTBF$,C4800D$ STMP$+1 CS$ 
+      print_del 8a00 EHANDLE,C0D$ 
+       print_nl 5800 EHANDLE,C0D$ 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E7 PT$S7 
+       endprint 5900 
+   beg_of_stmt  1c00 55 0 
+          decl_ 6165 CFILFS$ 1 FILF 0 32 
+          mvsc_ 4761 CFILFS$ FILE_N 
+   beg_of_stmt  1c00 56 0 
+          open_ 7b01 FILE_N EXPP HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 FHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 FHANDLE,C1D$ 
+   beg_of_stmt  1c00 57 0 
+        fstout_ 6a00 TEST 
+         outpt_ 5412 FIRSTI C16D$ 
+        colapse 5512 OUTBF$,C0D$ STMP$+0 FIRSTI C16D$ 
+         outpt_ 5412 SECOND C16D$ 
+        colapse 5512 OUTBF$,C2400D$ STMP$+0 SECOND C16D$ 
+         outpt_ 5412 THIRD C16D$ 
+        colapse 5512 OUTBF$,C4800D$ STMP$+0 THIRD C16D$ 
+      beg_print 5600 FHANDLE,C0D$ TEST FIRSTI,SECOND,THIRD, 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N8 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST. 
+          else_ 2c01 PT$F8 PT$N8 
+         endif_ 2701 PT$F8 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S8 
+             ge a11 STMP$+1 STMP$+0 STMP$+2 
+         until_ 3601 STMP$+2 PT$E8 
+        sprint_ 5712 FHANDLE,C0D$ OUTBF$,C0D$ STMP$+1 CS$ 
+      print_del 8a00 FHANDLE,C0D$ 
+        sprint_ 5712 FHANDLE,C0D$ OUTBF$,C2400D$ STMP$+1 CS$ 
+      print_del 8a00 FHANDLE,C0D$ 
+        sprint_ 5712 FHANDLE,C0D$ OUTBF$,C4800D$ STMP$+1 CS$ 
+      print_del 8a00 FHANDLE,C0D$ 
+       print_nl 5800 FHANDLE,C0D$ 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E8 PT$S8 
+       endprint 5900 
+   beg_of_stmt  1c00 58 0 
+          decl_ 6165 CFILGS$ 1 FILG 0 32 
+          mvsc_ 4761 CFILGS$ FILE_N 
+   beg_of_stmt  1c00 59 0 
+          open_ 7b01 FILE_N EXPP HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 GHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 GHANDLE,C1D$ 
+   beg_of_stmt  1c00 60 0 
+        fstout_ 6a00 TEST 
+         outpt_ 5412 FIRSTI C16D$ 
+        colapse 5512 OUTBF$,C0D$ STMP$+0 FIRSTI C16D$ 
+         outpt_ 5412 SECOND C16D$ 
+        colapse 5512 OUTBF$,C2400D$ STMP$+0 SECOND C16D$ 
+         outpt_ 5412 THIRD C16D$ 
+        colapse 5512 OUTBF$,C4800D$ STMP$+0 THIRD C16D$ 
+      beg_print 5600 GHANDLE,C0D$ TEST FIRSTI,SECOND,THIRD, 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N9 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST. 
+          else_ 2c01 PT$F9 PT$N9 
+         endif_ 2701 PT$F9 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S9 
+             ge a11 STMP$+1 STMP$+0 STMP$+2 
+         until_ 3601 STMP$+2 PT$E9 
+        sprint_ 5712 GHANDLE,C0D$ OUTBF$,C0D$ STMP$+1 CS$ 
+      print_del 8a00 GHANDLE,C0D$ 
+        sprint_ 5712 GHANDLE,C0D$ OUTBF$,C2400D$ STMP$+1 CS$ 
+      print_del 8a00 GHANDLE,C0D$ 
+        sprint_ 5712 GHANDLE,C0D$ OUTBF$,C4800D$ STMP$+1 CS$ 
+      print_del 8a00 GHANDLE,C0D$ 
+       print_nl 5800 GHANDLE,C0D$ 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E9 PT$S9 
+       endprint 5900 
+   beg_of_stmt  1c00 61 0 
+          decl_ 6165 CFILHS$ 1 FILH 0 32 
+          mvsc_ 4761 CFILHS$ FILE_N 
+   beg_of_stmt  1c00 62 0 
+          open_ 7b01 FILE_N EXPP HOW  STMP$+0 STMP$+1 
+          mvsc_ 4711 STMP$+0 HHANDLE,C0D$ 
+          mvsc_ 4711 STMP$+1 HHANDLE,C1D$ 
+   beg_of_stmt  1c00 63 0 
+        fstout_ 6a00 TEST 
+         outpt_ 5412 FIRSTI C16D$ 
+        colapse 5512 OUTBF$,C0D$ STMP$+0 FIRSTI C16D$ 
+         outpt_ 5412 SECOND C16D$ 
+        colapse 5512 OUTBF$,C2400D$ STMP$+0 SECOND C16D$ 
+         outpt_ 5412 THIRD C16D$ 
+        colapse 5512 OUTBF$,C4800D$ STMP$+0 THIRD C16D$ 
+      beg_print 5600 HHANDLE,C0D$ TEST FIRSTI,SECOND,THIRD, 
+             gt 911 STMP$+0 C2400D$ STMP$+1 
+            if_ 3001 STMP$+1 PT$N10 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST. 
+          else_ 2c01 PT$F10 PT$N10 
+         endif_ 2701 PT$F10 
+          mvsc_ 4711 C0D$ STMP$+1 
+          loop_ 3200 PT$S10 
+             ge a11 STMP$+1 STMP$+0 STMP$+2 
+         until_ 3601 STMP$+2 PT$E10 
+        sprint_ 5712 HHANDLE,C0D$ OUTBF$,C0D$ STMP$+1 CS$ 
+      print_del 8a00 HHANDLE,C0D$ 
+        sprint_ 5712 HHANDLE,C0D$ OUTBF$,C2400D$ STMP$+1 CS$ 
+      print_del 8a00 HHANDLE,C0D$ 
+        sprint_ 5712 HHANDLE,C0D$ OUTBF$,C4800D$ STMP$+1 CS$ 
+      print_del 8a00 HHANDLE,C0D$ 
+       print_nl 5800 HHANDLE,C0D$ 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E10 PT$S10 
+       endprint 5900 
+   beg_of_stmt  1c00 64 0 
+          msg_  1e00 SYSOT before close 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 66 0 
+         close_ 7c00 HANDLE,C0D$  
+   beg_of_stmt  1c00 67 0 
+         close_ 7c00 AHANDLE,C0D$  
+   beg_of_stmt  1c00 68 0 
+         close_ 7c00 BHANDLE,C0D$  
+   beg_of_stmt  1c00 69 0 
+         close_ 7c00 CHANDLE,C0D$  
+   beg_of_stmt  1c00 70 0 
+         close_ 7c00 DHANDLE,C0D$  
+   beg_of_stmt  1c00 71 0 
+         close_ 7c00 EHANDLE,C0D$  
+   beg_of_stmt  1c00 72 0 
+         close_ 7c00 FHANDLE,C0D$  
+   beg_of_stmt  1c00 73 0 
+         close_ 7c00 GHANDLE,C0D$  
+   beg_of_stmt  1c00 74 0 
+         close_ 7c00 HHANDLE,C0D$  
+   beg_of_stmt  1c00 76 0 
+         label_ 6800 $EXIT$ 
+          stop_ 6c00 
+        endmain 7400 SUITEIOA 
+

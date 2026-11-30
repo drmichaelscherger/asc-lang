@@ -1,0 +1,339 @@
+        include 1a00 
+         shape_ a100 4096,1,1 1,0,0 
+           main 1800 CANDIDATE 
+          ident 6500 
+          temp_ 6b11 STMP$ 48 0 0 16 CS$ 
+         entry_ 6f00 STMP$ 
+          temp_ 6b21 SFTMP$ 61 0 8 24 CS$ 
+         entry_ 6f00 SFTMP$ 
+          decl_ 6111 OUTBF$ 7200 0 0 16 CS$ 
+         entry_ 6f00 OUTBF$ 
+          decl_ 6112 STACK$ 32 0 0 32 CS$ 
+         entry_ 6f00 STACK$ 
+          decl_ 6111 host_stack$ 1 0 0 16 CS$ 
+         entry_ 6f00 host_stack$ 
+          temp_ 6b12 IPTMP$ 16 16 0 16 CS$ 
+          temp_ 6b22 RPTMP$ 15 32 8 24 CS$ 
+          temp_ 6b32 LPTMP$ 17 1 0 1 CS$ 
+          temp_ 6b42 LITMP$ 5 32 0 32 CS$ 
+          decl_ 6132 TRUE$ 1 1 0 1 CS$ 
+          decl_ 6132 FALSE$ 1 1 0 1 CS$ 
+          decl_ 6132 IOMASK 1 1 0 1 CS$ 
+          decl_ 6115 C10D$ 1 10 0 16 
+         entry_ 6f00 C10D$ 
+          decl_ 6115 C8D$ 1 8 0 16 
+         entry_ 6f00 C8D$ 
+          decl_ 6115 C2D$ 1 2 0 16 
+         entry_ 6f00 C2D$ 
+          decl_ 6115 C1D$ 1 1 0 16 
+         entry_ 6f00 C1D$ 
+          decl_ 6115 C0D$ 1 0 0 16 
+         entry_ 6f00 C0D$ 
+          decl_ 6115 C16D$ 1 16 0 16 
+         entry_ 6f00 C16D$ 
+          decl_ 6115 C48D$ 1 48 0 16 
+         entry_ 6f00 C48D$ 
+          decl_ 6115 C45D$ 1 45 0 16 
+         entry_ 6f00 C45D$ 
+          decl_ 6115 C32D$ 1 32 0 16 
+         entry_ 6f00 C32D$ 
+          decl_ 6132 THEM 1 1 0 1 CS$ 
+          decl_ 6112 LEX$ 1 96 0 96 CS$ 
+          decl_ 6112 LEX_VAL$ 1 96 0 96 CS$ 
+          decl_ 6132 LEX_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 GLOBAL_BI$ 1 1 0 1 CS$ 
+          decl_ 6132 THEIR 1 1 0 1 CS$ 
+          decl_ 6132 ITS 1 1 0 1 CS$ 
+          decl_ 6132 THE 1 1 0 1 CS$ 
+          decl_ 6132 AN 1 1 0 1 CS$ 
+          decl_ 6132 A 1 1 0 1 CS$ 
+          decl_ 6132 @ 1 1 0 1 CS$ 
+          decl_ 6111 PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 PA_PERFORM 1 1 0 1 CS$ 
+          decl_ 6111 SC_PERFORM 1 1 0 1 CS$ 
+          decl_ 6135 TRUE 1 1 0 1 
+          decl_ 6162 CAND 1 96 0 96 CS$ 
+          decl_ 6162 PROF 1 32 0 32 CS$ 
+          decl_ 6162 FNAME 1 96 0 96 CS$ 
+          decl_ 6162 COMMENT 1 112 0 112 CS$ 
+          decl_ 6162 SPACE 1 96 0 96 CS$ 
+          decl_ 6112 AREA 3 16 0 16 CS$ 
+          decl_ 6122 RANK 4 32 8 24 CS$ 
+          decl_ 6132 CBI 1 1 0 1 CS$ 
+          decl_ 6132 BT 1 1 0 1 CS$ 
+          decl_ 6132 BTT 1 1 0 1 CS$ 
+          decl_ 6111 CAREA 1 0 0 16 CS$ 
+         entry_ 6f00 CAREA 
+          decl_ 6111 ANS 1 0 0 16 CS$ 
+         entry_ 6f00 ANS 
+          decl_ 6111 RESULT 1 0 0 16 CS$ 
+         entry_ 6f00 RESULT 
+          decl_ 6132 XX 1 1 0 1 CS$ 
+          decl_ 6132 YY 1 1 0 1 CS$ 
+          decl_ 6121 AVERAGE 1 0 8 24 CS$ 
+         entry_ 6f00 AVERAGE 
+          decl_ 6121 RSUM 1 0 8 24 CS$ 
+         entry_ 6f00 RSUM 
+          decl_ 6121 RCNT 1 0 8 24 CS$ 
+         entry_ 6f00 RCNT 
+      clr_array 6600 
+         alloc_ 3a0c THE 
+     init_stack 6700 
+   beg_of_stmt  1c00 13 0 
+           mul_ 311 C32D$ C0D$ STMP$+0 
+       beg_read 5a00 SYSOT CBI CAND,FNAME,RANK,PROF,COMMENT, 
+          mvsc_ 4711 C0D$ STMP$+1 
+          mvsc_ 4711 C0D$ STMP$+2 
+          loop_ 3200 PT$S1 
+        read_ln 5b00 SYSIN STMP$+2 PT$R1 
+         until_ 3601 STMP$+2 PT$E1 
+          read_ 5c62 OUTBF$,C0D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C313D$ 1 313 0 16 
+         entry_ 6f00 C313D$ 
+          read_ 5c62 OUTBF$,C313D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C626D$ 1 626 0 16 
+         entry_ 6f00 C626D$ 
+          read_ 5c62 OUTBF$,C626D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C939D$ 1 939 0 16 
+         entry_ 6f00 C939D$ 
+          read_ 5c62 OUTBF$,C939D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C1252D$ 1 1252 0 16 
+         entry_ 6f00 C1252D$ 
+          read_ 5c62 OUTBF$,C1252D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C1565D$ 1 1565 0 16 
+         entry_ 6f00 C1565D$ 
+          read_ 5c62 OUTBF$,C1565D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C1878D$ 1 1878 0 16 
+         entry_ 6f00 C1878D$ 
+          read_ 5c62 OUTBF$,C1878D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C2191D$ 1 2191 0 16 
+         entry_ 6f00 C2191D$ 
+          read_ 5c62 OUTBF$,C2191D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C2504D$ 1 2504 0 16 
+         entry_ 6f00 C2504D$ 
+          read_ 5c62 OUTBF$,C2504D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C2817D$ 1 2817 0 16 
+         entry_ 6f00 C2817D$ 
+          read_ 5c62 OUTBF$,C2817D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C3130D$ 1 3130 0 16 
+         entry_ 6f00 C3130D$ 
+          read_ 5c62 OUTBF$,C3130D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C3443D$ 1 3443 0 16 
+         entry_ 6f00 C3443D$ 
+          read_ 5c62 OUTBF$,C3443D$ STMP$+1 96 PT$R1 
+          decl_ 6115 C3756D$ 1 3756 0 16 
+         entry_ 6f00 C3756D$ 
+          read_ 5c22 OUTBF$,C3756D$ STMP$+1 32 PT$R1 
+          decl_ 6115 C4069D$ 1 4069 0 16 
+         entry_ 6f00 C4069D$ 
+          read_ 5c22 OUTBF$,C4069D$ STMP$+1 32 PT$R1 
+          decl_ 6115 C4382D$ 1 4382 0 16 
+         entry_ 6f00 C4382D$ 
+          read_ 5c62 OUTBF$,C4382D$ STMP$+1 32 PT$R1 
+          decl_ 6115 C4695D$ 1 4695 0 16 
+         entry_ 6f00 C4695D$ 
+          read_ 5c62 OUTBF$,C4695D$ STMP$+1 32 PT$R1 
+          decl_ 6115 C5008D$ 1 5008 0 16 
+         entry_ 6f00 C5008D$ 
+          read_ 5c62 OUTBF$,C5008D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C5321D$ 1 5321 0 16 
+         entry_ 6f00 C5321D$ 
+          read_ 5c62 OUTBF$,C5321D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C5634D$ 1 5634 0 16 
+         entry_ 6f00 C5634D$ 
+          read_ 5c62 OUTBF$,C5634D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C5947D$ 1 5947 0 16 
+         entry_ 6f00 C5947D$ 
+          read_ 5c62 OUTBF$,C5947D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C6260D$ 1 6260 0 16 
+         entry_ 6f00 C6260D$ 
+          read_ 5c62 OUTBF$,C6260D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C6573D$ 1 6573 0 16 
+         entry_ 6f00 C6573D$ 
+          read_ 5c62 OUTBF$,C6573D$ STMP$+1 112 PT$R1 
+          decl_ 6115 C6886D$ 1 6886 0 16 
+         entry_ 6f00 C6886D$ 
+          read_ 5c62 OUTBF$,C6886D$ STMP$+1 112 PT$R1 
+            add 111 STMP$+1 C1D$ STMP$+1 
+        endloop 2900 PT$E1 PT$S1 
+             gt 911 STMP$+1 C313D$ STMP$+2 
+            if_ 3001 STMP$+2 PT$N1 
+            msg 1e00 SYSOT ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN. 
+          else_ 2c01 PT$F1 PT$N1 
+         endif_ 2701 PT$F1 
+       ioalloc2 5d5c CBI STMP$+1 
+         expand 5e62 OUTBF$,C0D$ CAND C16D$ 
+         input_ 5f62 CAND,C0D$ C16D$ 
+         expand 5e62 OUTBF$,C313D$ CAND C16D$ 
+         input_ 5f62 CAND,C16D$ C16D$ 
+         expand 5e62 OUTBF$,C626D$ CAND C16D$ 
+         input_ 5f62 CAND,C32D$ C16D$ 
+         expand 5e62 OUTBF$,C939D$ CAND C16D$ 
+         input_ 5f62 CAND,C48D$ C16D$ 
+          decl_ 6115 C64D$ 1 64 0 16 
+         entry_ 6f00 C64D$ 
+         expand 5e62 OUTBF$,C1252D$ CAND C16D$ 
+         input_ 5f62 CAND,C64D$ C16D$ 
+          decl_ 6115 C80D$ 1 80 0 16 
+         entry_ 6f00 C80D$ 
+         expand 5e62 OUTBF$,C1565D$ CAND C16D$ 
+         input_ 5f62 CAND,C80D$ C16D$ 
+         expand 5e62 OUTBF$,C1878D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C0D$ C16D$ 
+         expand 5e62 OUTBF$,C2191D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C16D$ C16D$ 
+         expand 5e62 OUTBF$,C2504D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C32D$ C16D$ 
+         expand 5e62 OUTBF$,C2817D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C48D$ C16D$ 
+         expand 5e62 OUTBF$,C3130D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C64D$ C16D$ 
+         expand 5e62 OUTBF$,C3443D$ FNAME C16D$ 
+         input_ 5f62 FNAME,C80D$ C16D$ 
+           add_ 111 STMP$+0 C0D$ STMP$+3 
+         expand 5e22 OUTBF$,C3756D$ RANK C16D$ 
+         input_ 5f22 RANK,STMP$+3 C16D$ 
+           add_ 111 STMP$+0 C16D$ STMP$+4 
+         expand 5e22 OUTBF$,C4069D$ RANK C16D$ 
+         input_ 5f22 RANK,STMP$+4 C16D$ 
+         expand 5e62 OUTBF$,C4382D$ PROF C16D$ 
+         input_ 5f62 PROF,C0D$ C16D$ 
+         expand 5e62 OUTBF$,C4695D$ PROF C16D$ 
+         input_ 5f62 PROF,C16D$ C16D$ 
+         expand 5e62 OUTBF$,C5008D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C0D$ C16D$ 
+         expand 5e62 OUTBF$,C5321D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C16D$ C16D$ 
+         expand 5e62 OUTBF$,C5634D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C32D$ C16D$ 
+         expand 5e62 OUTBF$,C5947D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C48D$ C16D$ 
+         expand 5e62 OUTBF$,C6260D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C64D$ C16D$ 
+         expand 5e62 OUTBF$,C6573D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C80D$ C16D$ 
+          decl_ 6115 C96D$ 1 96 0 16 
+         entry_ 6f00 C96D$ 
+         expand 5e62 OUTBF$,C6886D$ COMMENT C16D$ 
+         input_ 5f62 COMMENT,C96D$ C16D$ 
+       endread_ 6000 
+   beg_of_stmt  1c00 15 0 
+          mvpa_ 4832 CBI THEM 
+          mvpa_ 4832 CBI BT 
+   beg_of_stmt  1c00 16 0 
+       setscope 6900 WI$S1 
+       begwhile 3900 WI$R1 
+          mvpa_ 4832 BT THEM 
+          while 3700 BT XX WI$E1 
+          mvpa_ 4832 XX ITS 
+   beg_of_stmt  1c00 17 0 
+          begif 2000 IF$S1 
+          mvpa_ 4867 CAND STMP$+0 XX C96D$ 
+          mvsc_ 4736 THE STMP$+0 CAND 
+            eq_ 768 STMP$+0 CAND LPTMP$+0 
+          mvpa_ 4832 LPTMP$+0 THEM 
+            if_ 3002 LPTMP$+0 ELS$1 
+   beg_of_stmt  1c00 18 0 
+           mul_ 311 C32D$ C0D$ STMP$+0 
+           sum_ 9d21 RANK,STMP$+0  SFTMP$+0 
+          mvsc_ 4721 SFTMP$+0 RSUM 
+   beg_of_stmt  1c00 19 0 
+         count_ 7f01 THEM  STMP$+0 
+         float_ 6311 STMP$+0 SFTMP$+0 
+          mvsc_ 4721 SFTMP$+0 RCNT 
+   beg_of_stmt  1c00 20 0 
+           div_ 421 RSUM RCNT SFTMP$+0 
+          mvsc_ 4721 SFTMP$+0 AVERAGE 
+   beg_of_stmt  1c00 21 0 
+           mul_ 311 C32D$ C1D$ STMP$+0 
+          mvsc_ 4722 AVERAGE RANK,STMP$+0 C32D$ 
+   beg_of_stmt  1c00 22 0 
+           mul_ 311 C32D$ C2D$ STMP$+0 
+          mvsc_ 4722 RCNT RANK,STMP$+0 C32D$ 
+   beg_of_stmt  1c00 23 0 
+       release_ 3f02 THEM BT 
+   beg_of_stmt  1c00 24 0 
+          label 6800 ELS$1 
+         endif_ 2702 IF$E1 
+   beg_of_stmt  1c00 25 0 
+       endwhile 2b00 WI$E1 WI$R1 
+   beg_of_stmt  1c00 26 0 
+          mvpa_ 4832 CBI THEM 
+          mvpa_ 4832 CBI BTT 
+   beg_of_stmt  1c00 27 0 
+         clear_ c832 XX 
+   beg_of_stmt  1c00 28 0 
+       setscope 6900 WI$S2 
+       begwhile 3900 WI$R2 
+          mvpa_ 4832 BTT THEM 
+          while 3700 BTT XX WI$E2 
+          mvpa_ 4832 XX ITS 
+   beg_of_stmt  1c00 29 0 
+          begif 2000 IF$S2 
+          mvpa_ 4832 BTT THEM 
+            if_ 3002 BTT ELS$2 
+   beg_of_stmt  1c00 30 0 
+         clear_ c832 YY 
+   beg_of_stmt  1c00 31 0 
+           mul_ 311 C32D$ C1D$ STMP$+0 
+         mindex 7622 RANK,STMP$+0 LPTMP$+0 
+          mvpa_ 4832 LPTMP$+0 THEM 
+          mvpa_ 4832 LPTMP$+0 YY 
+   beg_of_stmt  1c00 32 0 
+          label 6800 ELS$2 
+         endif_ 2702 IF$E2 
+   beg_of_stmt  1c00 33 0 
+          msg_  1e00 SYSOT Candidate  
+          mvpa_ 4867 CAND STMP$+0 YY C96D$ 
+          mvsc_ 4736 THE STMP$+0 CAND 
+          dump_ 8767 SYSOT STMP$+0 CS$ 
+          msg_  1e00 SYSOT  has a rank of  
+           mul_ 311 C32D$ C1D$ STMP$+6 
+          mvpa_ 4827 RANK,STMP$+6 SFTMP$+0 YY C32D$ 
+          mvsc_ 4736 THE SFTMP$+0 RANK,STMP$+6 
+          dump_ 8721 SYSOT SFTMP$+0 CS$ 
+          msg_  1e00 SYSOT  by  
+           mul_ 311 C32D$ C2D$ STMP$+7 
+          mvpa_ 4827 RANK,STMP$+7 SFTMP$+2 YY C32D$ 
+          mvsc_ 4736 THE SFTMP$+2 RANK,STMP$+7 
+          dump_ 8721 SYSOT SFTMP$+2 CS$ 
+          msg_  1e00 SYSOT  people. 
+       print_nl 5800 SYSOT 
+   beg_of_stmt  1c00 34 0 
+          begif 2000 IF$S3 
+          mvpa_ 4867 CAND STMP$+0 YY C96D$ 
+          mvsc_ 4736 THE STMP$+0 CAND 
+            eq_ 768 STMP$+0 CAND LPTMP$+0 
+          mvpa_ 4832 LPTMP$+0 THEM 
+            if_ 3002 LPTMP$+0 ELS$3 
+   beg_of_stmt  1c00 35 0 
+       release_ 3f02 THEM BTT 
+   beg_of_stmt  1c00 36 0 
+          mvpa_ 4832 THEM LPTMP$+0 
+          loop_ 3200 PT$S2 
+         until_ 36a2 LPTMP$+0 PT$E2 
+   stack_scope_ 7100 LPTMP$+0 
+           get_ 2f00 LPTMP$+0 LPTMP$+1 PT$G2 
+          mvpa_ 4861 SPACE STMP$+1 LPTMP$+1 C96D$ 
+          dump_ 8761 SYSOT STMP$+1 CS$ 
+      print_del 8a00 SYSOT 
+          decl_ 6115 C112D$ 1 112 0 16 
+         entry_ 6f00 C112D$ 
+          mvpa_ 4861 COMMENT STMP$+7 LPTMP$+1 C112D$ 
+          dump_ 8761 SYSOT STMP$+7 CS$ 
+      print_del 8a00 SYSOT 
+       print_nl 5800 SYSOT 
+      pop_scope 7200 
+        release 3f00 LPTMP$+1 LPTMP$+0 
+         endget 2600 PT$G2 
+        endloop 2900 PT$E2 PT$S2 
+   beg_of_stmt  1c00 37 0 
+          label 6800 ELS$3 
+         endif_ 2702 IF$E3 
+   beg_of_stmt  1c00 38 0 
+       endwhile 2b00 WI$E2 WI$R2 
+   beg_of_stmt  1c00 40 0 
+         label_ 6800 $EXIT$ 
+          stop_ 6c00 
+        endmain 7400 CANDIDATE 
+

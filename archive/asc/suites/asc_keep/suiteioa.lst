@@ -1,0 +1,553 @@
+   1 main suiteioa
+	include    	
+   2 
+   3 /* open, read (file) and print(file) commands */
+   4 
+   5 deflog  (TRUE, 1);
+	shape_    	4096,1,1 1,0,0
+	main    	SUITEIOA
+	ident    	
+	temp_fxsc    	STMP$, 48, 0, 0, 16, CS$
+	entry_    	STMP$
+	temp_flsc    	SFTMP$, 61, 0, 8, 24, CS$
+	entry_    	SFTMP$
+	decl_fxsc    	OUTBF$, 7200, 0, 0, 16, CS$
+	entry_    	OUTBF$
+	decl_fxpa    	STACK$, 32, 0, 0, 32, CS$
+	entry_    	STACK$
+	decl_fxsc    	host_stack$, 1, 0, 0, 16, CS$
+	entry_    	host_stack$
+	temp_fxpa    	IPTMP$, 16, 16, 0, 16, CS$
+	temp_flpa    	RPTMP$, 15, 32, 8, 24, CS$
+	temp_lgpa    	LPTMP$, 17, 1, 0, 1, CS$
+	temp_lipa    	LITMP$, 5, 32, 0, 32, CS$
+	decl_lgpa    	TRUE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	FALSE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	IOMASK, 1, 1, 0, 1, CS$
+	decl_fxcn    	C10D$, 1, 10, 0, 16
+	entry_    	C10D$
+	decl_fxcn    	C8D$, 1, 8, 0, 16
+	entry_    	C8D$
+	decl_fxcn    	C2D$, 1, 2, 0, 16
+	entry_    	C2D$
+	decl_fxcn    	C1D$, 1, 1, 0, 16
+	entry_    	C1D$
+	decl_fxcn    	C0D$, 1, 0, 0, 16
+	entry_    	C0D$
+	decl_fxcn    	C16D$, 1, 16, 0, 16
+	entry_    	C16D$
+	decl_fxcn    	C48D$, 1, 48, 0, 16
+	entry_    	C48D$
+	decl_fxcn    	C45D$, 1, 45, 0, 16
+	entry_    	C45D$
+	decl_fxcn    	C32D$, 1, 32, 0, 16
+	entry_    	C32D$
+	decl_lgpa    	THEM, 1, 1, 0, 1, CS$
+	decl_fxpa    	LEX$, 1, 96, 0, 96, CS$
+	decl_fxpa    	LEX_VAL$, 1, 96, 0, 96, CS$
+	decl_lgpa    	LEX_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	GLOBAL_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	THEIR, 1, 1, 0, 1, CS$
+	decl_lgpa    	ITS, 1, 1, 0, 1, CS$
+	decl_lgpa    	THE, 1, 1, 0, 1, CS$
+	decl_lgpa    	AN, 1, 1, 0, 1, CS$
+	decl_lgpa    	A, 1, 1, 0, 1, CS$
+	decl_lgpa    	@, 1, 1, 0, 1, CS$
+	decl_fxsc    	PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	PA_PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	SC_PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	HANDLE$, 2, 0, 0, 16, CS$
+	decl_lgcn    	TRUE, 1, 1, 0, 1
+   6 deflog  (FALSE, 0);
+	decl_lgcn    	FALSE, 1, 0, 0, 1
+   7 defvar (foopac,foopa);
+	defvar_    	FOOPAC, FOOPA, 256, 0
+   8 
+   9 int parallel firsti[$], second[$], third[$];
+	decl_fxpa    	FIRSTI, 1, 16, 0, 16, CS$
+	decl_fxpa    	SECOND, 1, 16, 0, 16, CS$
+	decl_fxpa    	THIRD, 1, 16, 0, 16, CS$
+  10 int scalar node,i,j;
+	decl_fxsc    	NODE, 1, 0, 0, 16, CS$
+	entry_    	NODE
+	decl_fxsc    	I, 1, 0, 0, 16, CS$
+	entry_    	I
+	decl_fxsc    	J, 1, 0, 0, 16, CS$
+	entry_    	J
+  11 int scalar handle[2], ahandle[2], bhandle[2], chandle[2], dhandle[2],
+	decl_fxsc    	HANDLE, 2, 0, 0, 16, CS$
+	entry_    	HANDLE
+	decl_fxsc    	AHANDLE, 2, 0, 0, 16, CS$
+	entry_    	AHANDLE
+	decl_fxsc    	BHANDLE, 2, 0, 0, 16, CS$
+	entry_    	BHANDLE
+	decl_fxsc    	CHANDLE, 2, 0, 0, 16, CS$
+	entry_    	CHANDLE
+	decl_fxsc    	DHANDLE, 2, 0, 0, 16, CS$
+	entry_    	DHANDLE
+  12 	ehandle[2], fhandle[2], ghandle[2], hhandle[2],;
+	decl_fxsc    	EHANDLE, 2, 0, 0, 16, CS$
+	entry_    	EHANDLE
+	decl_fxsc    	FHANDLE, 2, 0, 0, 16, CS$
+	entry_    	FHANDLE
+	decl_fxsc    	GHANDLE, 2, 0, 0, 16, CS$
+	entry_    	GHANDLE
+	decl_fxsc    	HHANDLE, 2, 0, 0, 16, CS$
+	entry_    	HHANDLE
+  13 index parallel xx[$];
+	decl_lgpa    	XX, 1, 1, 0, 1, CS$
+  14 logical parallel test[$],result[$];
+	decl_lgpa    	TEST, 1, 1, 0, 1, CS$
+	decl_lgpa    	RESULT, 1, 1, 0, 1, CS$
+  15 char scalar file_n:32, expp;
+	decl_chsc    	FILE_N, 1, 0, 0, 32, CS$
+	entry_    	FILE_N
+	decl_chsc    	EXPP, 1, 0, 0, 8, CS$
+	entry_    	EXPP
+  16 int scalar how;
+	decl_fxsc    	HOW, 1, 0, 0, 16, CS$
+	entry_    	HOW
+  17 logical parallel bi[$];
+	decl_lgpa    	BI, 1, 1, 0, 1, CS$
+  18 
+  19 associate second[$],firsti[$],third[$] with test[$];
+  20 
+  21 how = 4;
+	clr_array    	
+	alloc_    	THE
+	init_stack    	
+	beg_of_stmt     	21, 0
+	decl_fxcn    	C4D$, 1, 4, 0, 16
+	entry_    	C4D$
+	mvsc_fxsc    	C4D$, HOW
+  22 handle[0],handle[1] = open("MYFI","DA",how);
+	beg_of_stmt     	22, 0
+	decl_chcn    	CMYFIS$, 1, MYFI, 0, 32
+	decl_chcn    	CDAS$, 1, DA, 0, 16
+	open_sc    	CMYFIS$ CDAS$ HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, HANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, HANDLE,C1D$
+  23 read (handle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	23, 0
+  24 how = 4;
+	beg_read    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	mvsc_fxsc    	C0D$, STMP$+0
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S1
+	read_ln    	HANDLE,C0D$, STMP$+1, PT$R1
+	until_sc    	STMP$+1, PT$E1
+	read_fxpa    	OUTBF$,C0D$, STMP$+0, 16, PT$R1
+	decl_fxcn    	C2400D$, 1, 2400, 0, 16
+	entry_    	C2400D$
+	read_fxpa    	OUTBF$,C2400D$, STMP$+0, 16, PT$R1
+	decl_fxcn    	C4800D$, 1, 4800, 0, 16
+	entry_    	C4800D$
+	read_fxpa    	OUTBF$,C4800D$, STMP$+0, 16, PT$R1
+	addfxsc    	STMP$+0, C1D$, STMP$+0
+	endloop    	PT$E1, PT$S1
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N1
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F1, PT$N1
+	endif_sc    	PT$F1
+	ioalloc2    	TEST, STMP$+0
+	expandfxpa    	OUTBF$,C0D$, FIRSTI, C16D$
+	input_fxpa    	FIRSTI, C16D$
+	expandfxpa    	OUTBF$,C2400D$, SECOND, C16D$
+	input_fxpa    	SECOND, C16D$
+	expandfxpa    	OUTBF$,C4800D$, THIRD, C16D$
+	input_fxpa    	THIRD, C16D$
+	endread_    	
+	beg_of_stmt     	24, 0
+	mvsc_fxsc    	C4D$, HOW
+  25 ahandle[0],ahandle[1] = open("MYFA","DA",how);
+	beg_of_stmt     	25, 0
+	decl_chcn    	CMYFAS$, 1, MYFA, 0, 32
+	open_sc    	CMYFAS$ CDAS$ HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, AHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, AHANDLE,C1D$
+  26 read (ahandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	26, 0
+  27 how = 4;
+	beg_read    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	mvsc_fxsc    	C0D$, STMP$+0
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S2
+	read_ln    	AHANDLE,C0D$, STMP$+1, PT$R2
+	until_sc    	STMP$+1, PT$E2
+	read_fxpa    	OUTBF$,C0D$, STMP$+0, 16, PT$R2
+	read_fxpa    	OUTBF$,C2400D$, STMP$+0, 16, PT$R2
+	read_fxpa    	OUTBF$,C4800D$, STMP$+0, 16, PT$R2
+	addfxsc    	STMP$+0, C1D$, STMP$+0
+	endloop    	PT$E2, PT$S2
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N2
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F2, PT$N2
+	endif_sc    	PT$F2
+	ioalloc2    	TEST, STMP$+0
+	expandfxpa    	OUTBF$,C0D$, FIRSTI, C16D$
+	input_fxpa    	FIRSTI, C16D$
+	expandfxpa    	OUTBF$,C2400D$, SECOND, C16D$
+	input_fxpa    	SECOND, C16D$
+	expandfxpa    	OUTBF$,C4800D$, THIRD, C16D$
+	input_fxpa    	THIRD, C16D$
+	endread_    	
+	beg_of_stmt     	27, 0
+	mvsc_fxsc    	C4D$, HOW
+  28 bhandle[0],bhandle[1] = open("MYFB","DA",how);
+	beg_of_stmt     	28, 0
+	decl_chcn    	CMYFBS$, 1, MYFB, 0, 32
+	open_sc    	CMYFBS$ CDAS$ HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, BHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, BHANDLE,C1D$
+  29 read (bhandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	29, 0
+  30 how = 4;
+	beg_read    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	mvsc_fxsc    	C0D$, STMP$+0
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S3
+	read_ln    	BHANDLE,C0D$, STMP$+1, PT$R3
+	until_sc    	STMP$+1, PT$E3
+	read_fxpa    	OUTBF$,C0D$, STMP$+0, 16, PT$R3
+	read_fxpa    	OUTBF$,C2400D$, STMP$+0, 16, PT$R3
+	read_fxpa    	OUTBF$,C4800D$, STMP$+0, 16, PT$R3
+	addfxsc    	STMP$+0, C1D$, STMP$+0
+	endloop    	PT$E3, PT$S3
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N3
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F3, PT$N3
+	endif_sc    	PT$F3
+	ioalloc2    	TEST, STMP$+0
+	expandfxpa    	OUTBF$,C0D$, FIRSTI, C16D$
+	input_fxpa    	FIRSTI, C16D$
+	expandfxpa    	OUTBF$,C2400D$, SECOND, C16D$
+	input_fxpa    	SECOND, C16D$
+	expandfxpa    	OUTBF$,C4800D$, THIRD, C16D$
+	input_fxpa    	THIRD, C16D$
+	endread_    	
+	beg_of_stmt     	30, 0
+	mvsc_fxsc    	C4D$, HOW
+  31 chandle[0],chandle[1] = open("MYFC","DA",how);
+	beg_of_stmt     	31, 0
+	decl_chcn    	CMYFCS$, 1, MYFC, 0, 32
+	open_sc    	CMYFCS$ CDAS$ HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, CHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, CHANDLE,C1D$
+  32 read (chandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	32, 0
+  33 how = 4;
+	beg_read    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	mvsc_fxsc    	C0D$, STMP$+0
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S4
+	read_ln    	CHANDLE,C0D$, STMP$+1, PT$R4
+	until_sc    	STMP$+1, PT$E4
+	read_fxpa    	OUTBF$,C0D$, STMP$+0, 16, PT$R4
+	read_fxpa    	OUTBF$,C2400D$, STMP$+0, 16, PT$R4
+	read_fxpa    	OUTBF$,C4800D$, STMP$+0, 16, PT$R4
+	addfxsc    	STMP$+0, C1D$, STMP$+0
+	endloop    	PT$E4, PT$S4
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N4
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F4, PT$N4
+	endif_sc    	PT$F4
+	ioalloc2    	TEST, STMP$+0
+	expandfxpa    	OUTBF$,C0D$, FIRSTI, C16D$
+	input_fxpa    	FIRSTI, C16D$
+	expandfxpa    	OUTBF$,C2400D$, SECOND, C16D$
+	input_fxpa    	SECOND, C16D$
+	expandfxpa    	OUTBF$,C4800D$, THIRD, C16D$
+	input_fxpa    	THIRD, C16D$
+	endread_    	
+	beg_of_stmt     	33, 0
+	mvsc_fxsc    	C4D$, HOW
+  34 dhandle[0],dhandle[1] = open("MYFD","DA",how);
+	beg_of_stmt     	34, 0
+	decl_chcn    	CMYFDS$, 1, MYFD, 0, 32
+	open_sc    	CMYFDS$ CDAS$ HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, DHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, DHANDLE,C1D$
+  35 read (dhandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	35, 0
+  36 msg "firsti=" firsti[$];
+	beg_read    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	mvsc_fxsc    	C0D$, STMP$+0
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S5
+	read_ln    	DHANDLE,C0D$, STMP$+1, PT$R5
+	until_sc    	STMP$+1, PT$E5
+	read_fxpa    	OUTBF$,C0D$, STMP$+0, 16, PT$R5
+	read_fxpa    	OUTBF$,C2400D$, STMP$+0, 16, PT$R5
+	read_fxpa    	OUTBF$,C4800D$, STMP$+0, 16, PT$R5
+	addfxsc    	STMP$+0, C1D$, STMP$+0
+	endloop    	PT$E5, PT$S5
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N5
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F5, PT$N5
+	endif_sc    	PT$F5
+	ioalloc2    	TEST, STMP$+0
+	expandfxpa    	OUTBF$,C0D$, FIRSTI, C16D$
+	input_fxpa    	FIRSTI, C16D$
+	expandfxpa    	OUTBF$,C2400D$, SECOND, C16D$
+	input_fxpa    	SECOND, C16D$
+	expandfxpa    	OUTBF$,C4800D$, THIRD, C16D$
+	input_fxpa    	THIRD, C16D$
+	endread_    	
+	beg_of_stmt     	36, 0
+	msg_     	SYSOT, firsti=
+	print_nl    	SYSOT
+	dump_fxpa    	SYSOT, FIRSTI, CS$
+	print_nl    	SYSOT
+  37 print firsti[$] second[$] third[$] in test[$];
+	print_nl    	SYSOT
+	beg_of_stmt     	37, 0
+  38 msg "firsti=" firsti[$];
+	fstout_    	TEST
+	outpt_fxpa    	FIRSTI, C16D$
+	colapsefxpa    	OUTBF$,C0D$, STMP$+0, FIRSTI, C16D$
+	outpt_fxpa    	SECOND, C16D$
+	colapsefxpa    	OUTBF$,C2400D$, STMP$+0, SECOND, C16D$
+	outpt_fxpa    	THIRD, C16D$
+	colapsefxpa    	OUTBF$,C4800D$, STMP$+0, THIRD, C16D$
+	beg_print    	SYSOT, TEST, FIRSTI,SECOND,THIRD,
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N6
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST.
+	else_sc    	PT$F6, PT$N6
+	endif_sc    	PT$F6
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S6
+	gefxsc    	STMP$+1, STMP$+0, STMP$+2
+	until_sc    	STMP$+2, PT$E6
+	sprint_fxpa    	SYSOT, OUTBF$,C0D$, STMP$+1, CS$
+	print_del    	SYSOT
+	sprint_fxpa    	SYSOT, OUTBF$,C2400D$, STMP$+1, CS$
+	print_del    	SYSOT
+	sprint_fxpa    	SYSOT, OUTBF$,C4800D$, STMP$+1, CS$
+	print_del    	SYSOT
+	print_nl    	SYSOT
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E6, PT$S6
+	endprint    	
+	beg_of_stmt     	38, 0
+	msg_     	SYSOT, firsti=
+	print_nl    	SYSOT
+	dump_fxpa    	SYSOT, FIRSTI, CS$
+	print_nl    	SYSOT
+  39 
+  40 
+  41 /*
+  42 1 1 2
+  43 2 3 2
+  44 1 2 3
+  45 2 1 3
+  46 1 3 1
+  47 2 2 1
+  48  */
+  49 
+  50 how = 2;
+	print_nl    	SYSOT
+	beg_of_stmt     	50, 0
+	mvsc_fxsc    	C2D$, HOW
+  51 expp =  "DD";
+	beg_of_stmt     	51, 0
+	decl_chcn    	CDDS$, 1, DD, 0, 16
+	mvsc_chsc    	CDDS$, EXPP
+  52 file_n = "FILE";
+	beg_of_stmt     	52, 0
+	decl_chcn    	CFILES$, 1, FILE, 0, 32
+	mvsc_chsc    	CFILES$, FILE_N
+  53 ehandle[0],ehandle[1] = open(file_n,expp,how);
+	beg_of_stmt     	53, 0
+	open_sc    	FILE_N EXPP HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, EHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, EHANDLE,C1D$
+  54 print (ehandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	54, 0
+  55 file_n = "FILF";
+	fstout_    	TEST
+	outpt_fxpa    	FIRSTI, C16D$
+	colapsefxpa    	OUTBF$,C0D$, STMP$+0, FIRSTI, C16D$
+	outpt_fxpa    	SECOND, C16D$
+	colapsefxpa    	OUTBF$,C2400D$, STMP$+0, SECOND, C16D$
+	outpt_fxpa    	THIRD, C16D$
+	colapsefxpa    	OUTBF$,C4800D$, STMP$+0, THIRD, C16D$
+	beg_print    	EHANDLE,C0D$, TEST, FIRSTI,SECOND,THIRD,
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N7
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST.
+	else_sc    	PT$F7, PT$N7
+	endif_sc    	PT$F7
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S7
+	gefxsc    	STMP$+1, STMP$+0, STMP$+2
+	until_sc    	STMP$+2, PT$E7
+	sprint_fxpa    	EHANDLE,C0D$, OUTBF$,C0D$, STMP$+1, CS$
+	print_del    	EHANDLE,C0D$
+	sprint_fxpa    	EHANDLE,C0D$, OUTBF$,C2400D$, STMP$+1, CS$
+	print_del    	EHANDLE,C0D$
+	sprint_fxpa    	EHANDLE,C0D$, OUTBF$,C4800D$, STMP$+1, CS$
+	print_del    	EHANDLE,C0D$
+	print_nl    	EHANDLE,C0D$
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E7, PT$S7
+	endprint    	
+	beg_of_stmt     	55, 0
+	decl_chcn    	CFILFS$, 1, FILF, 0, 32
+	mvsc_chsc    	CFILFS$, FILE_N
+  56 fhandle[0],fhandle[1] = open(file_n,expp,how);
+	beg_of_stmt     	56, 0
+	open_sc    	FILE_N EXPP HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, FHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, FHANDLE,C1D$
+  57 print (fhandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	57, 0
+  58 file_n = "FILG";
+	fstout_    	TEST
+	outpt_fxpa    	FIRSTI, C16D$
+	colapsefxpa    	OUTBF$,C0D$, STMP$+0, FIRSTI, C16D$
+	outpt_fxpa    	SECOND, C16D$
+	colapsefxpa    	OUTBF$,C2400D$, STMP$+0, SECOND, C16D$
+	outpt_fxpa    	THIRD, C16D$
+	colapsefxpa    	OUTBF$,C4800D$, STMP$+0, THIRD, C16D$
+	beg_print    	FHANDLE,C0D$, TEST, FIRSTI,SECOND,THIRD,
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N8
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST.
+	else_sc    	PT$F8, PT$N8
+	endif_sc    	PT$F8
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S8
+	gefxsc    	STMP$+1, STMP$+0, STMP$+2
+	until_sc    	STMP$+2, PT$E8
+	sprint_fxpa    	FHANDLE,C0D$, OUTBF$,C0D$, STMP$+1, CS$
+	print_del    	FHANDLE,C0D$
+	sprint_fxpa    	FHANDLE,C0D$, OUTBF$,C2400D$, STMP$+1, CS$
+	print_del    	FHANDLE,C0D$
+	sprint_fxpa    	FHANDLE,C0D$, OUTBF$,C4800D$, STMP$+1, CS$
+	print_del    	FHANDLE,C0D$
+	print_nl    	FHANDLE,C0D$
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E8, PT$S8
+	endprint    	
+	beg_of_stmt     	58, 0
+	decl_chcn    	CFILGS$, 1, FILG, 0, 32
+	mvsc_chsc    	CFILGS$, FILE_N
+  59 ghandle[0],ghandle[1] = open(file_n,expp,how);
+	beg_of_stmt     	59, 0
+	open_sc    	FILE_N EXPP HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, GHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, GHANDLE,C1D$
+  60 print (ghandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	60, 0
+  61 file_n = "FILH";
+	fstout_    	TEST
+	outpt_fxpa    	FIRSTI, C16D$
+	colapsefxpa    	OUTBF$,C0D$, STMP$+0, FIRSTI, C16D$
+	outpt_fxpa    	SECOND, C16D$
+	colapsefxpa    	OUTBF$,C2400D$, STMP$+0, SECOND, C16D$
+	outpt_fxpa    	THIRD, C16D$
+	colapsefxpa    	OUTBF$,C4800D$, STMP$+0, THIRD, C16D$
+	beg_print    	GHANDLE,C0D$, TEST, FIRSTI,SECOND,THIRD,
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N9
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST.
+	else_sc    	PT$F9, PT$N9
+	endif_sc    	PT$F9
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S9
+	gefxsc    	STMP$+1, STMP$+0, STMP$+2
+	until_sc    	STMP$+2, PT$E9
+	sprint_fxpa    	GHANDLE,C0D$, OUTBF$,C0D$, STMP$+1, CS$
+	print_del    	GHANDLE,C0D$
+	sprint_fxpa    	GHANDLE,C0D$, OUTBF$,C2400D$, STMP$+1, CS$
+	print_del    	GHANDLE,C0D$
+	sprint_fxpa    	GHANDLE,C0D$, OUTBF$,C4800D$, STMP$+1, CS$
+	print_del    	GHANDLE,C0D$
+	print_nl    	GHANDLE,C0D$
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E9, PT$S9
+	endprint    	
+	beg_of_stmt     	61, 0
+	decl_chcn    	CFILHS$, 1, FILH, 0, 32
+	mvsc_chsc    	CFILHS$, FILE_N
+  62 hhandle[0],hhandle[1] = open(file_n,expp,how);
+	beg_of_stmt     	62, 0
+	open_sc    	FILE_N EXPP HOW , STMP$+0, STMP$+1
+	mvsc_fxsc    	STMP$+0, HHANDLE,C0D$
+	mvsc_fxsc    	STMP$+1, HHANDLE,C1D$
+  63 print (hhandle[0]) firsti[$] second[$] third[$] in test[$];
+	beg_of_stmt     	63, 0
+  64 msg "before close";
+	fstout_    	TEST
+	outpt_fxpa    	FIRSTI, C16D$
+	colapsefxpa    	OUTBF$,C0D$, STMP$+0, FIRSTI, C16D$
+	outpt_fxpa    	SECOND, C16D$
+	colapsefxpa    	OUTBF$,C2400D$, STMP$+0, SECOND, C16D$
+	outpt_fxpa    	THIRD, C16D$
+	colapsefxpa    	OUTBF$,C4800D$, STMP$+0, THIRD, C16D$
+	beg_print    	HHANDLE,C0D$, TEST, FIRSTI,SECOND,THIRD,
+	gtfxsc    	STMP$+0, C2400D$, STMP$+1
+	if_sc    	STMP$+1, PT$N10
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON PRINT - SOME DATA LOST.
+	else_sc    	PT$F10, PT$N10
+	endif_sc    	PT$F10
+	mvsc_fxsc    	C0D$, STMP$+1
+	loop_    	PT$S10
+	gefxsc    	STMP$+1, STMP$+0, STMP$+2
+	until_sc    	STMP$+2, PT$E10
+	sprint_fxpa    	HHANDLE,C0D$, OUTBF$,C0D$, STMP$+1, CS$
+	print_del    	HHANDLE,C0D$
+	sprint_fxpa    	HHANDLE,C0D$, OUTBF$,C2400D$, STMP$+1, CS$
+	print_del    	HHANDLE,C0D$
+	sprint_fxpa    	HHANDLE,C0D$, OUTBF$,C4800D$, STMP$+1, CS$
+	print_del    	HHANDLE,C0D$
+	print_nl    	HHANDLE,C0D$
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E10, PT$S10
+	endprint    	
+	beg_of_stmt     	64, 0
+	msg_     	SYSOT, before close
+  65 
+  66 close(handle[0]);
+	print_nl    	SYSOT
+	beg_of_stmt     	66, 0
+	close_    	HANDLE,C0D$ 
+  67 close(ahandle[0]);
+	beg_of_stmt     	67, 0
+	close_    	AHANDLE,C0D$ 
+  68 close(bhandle[0]);
+	beg_of_stmt     	68, 0
+	close_    	BHANDLE,C0D$ 
+  69 close(chandle[0]);
+	beg_of_stmt     	69, 0
+	close_    	CHANDLE,C0D$ 
+  70 close(dhandle[0]);
+	beg_of_stmt     	70, 0
+	close_    	DHANDLE,C0D$ 
+  71 close(ehandle[0]);
+	beg_of_stmt     	71, 0
+	close_    	EHANDLE,C0D$ 
+  72 close(fhandle[0]);
+	beg_of_stmt     	72, 0
+	close_    	FHANDLE,C0D$ 
+  73 close(ghandle[0]);
+	beg_of_stmt     	73, 0
+	close_    	GHANDLE,C0D$ 
+  74 close(hhandle[0]);
+	beg_of_stmt     	74, 0
+	close_    	HHANDLE,C0D$ 
+  75 
+  76 end;
+	beg_of_stmt     	76, 0
+	label_    	$EXIT$
+	stop_    	
+	endmain    	SUITEIOA
+  77 
+  78 
+  79 ÿ

@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 7.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "arte1", "arte1.vcproj", "{F20B5DD9-7A72-470B-BDE0-D6D5B68FFE38}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 2
+		SccLocalPath0 = .
+		CanCheckoutShared = false
+		SolutionUniqueID = {55F9B50E-5129-4AD5-8914-9259C7E76960}
+		SccProjectUniqueName1 = arte1.vcproj
+		SccLocalPath1 = .
+		CanCheckoutShared = false
+	EndGlobalSection
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Debug
+		ConfigName.1 = Release
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{F20B5DD9-7A72-470B-BDE0-D6D5B68FFE38}.Debug.ActiveCfg = Debug|Win32
+		{F20B5DD9-7A72-470B-BDE0-D6D5B68FFE38}.Debug.Build.0 = Debug|Win32
+		{F20B5DD9-7A72-470B-BDE0-D6D5B68FFE38}.Release.ActiveCfg = Release|Win32
+		{F20B5DD9-7A72-470B-BDE0-D6D5B68FFE38}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

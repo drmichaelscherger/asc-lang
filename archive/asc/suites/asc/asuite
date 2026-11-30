@@ -1,0 +1,53 @@
+rm -f asuite.tst
+asc12 suite1
+asc12 suite2
+asc12 suite3
+asc12 suite4
+asc12 suite5
+asc12 suite6
+asc12 suite7
+asc12 suite8
+asc12 suite9
+asc12 suite10
+asc12 suite11
+asc12 suite12
+asc12 suite13
+asc12 suite14
+asc12 suiten
+asc12 suiteio
+asc12 suite40
+asc12 suite52
+asc12 suite55
+asc12 suite56
+asc12 suite57
+asc12 suite58
+asc12 suite59
+asc12 suite61
+../../asc1/debug/asc1 -e suite62a.asc >> asuite.tst
+../../asc1/debug/asc1 -e suite62b.asc >> asuite.tst
+asc12 suite62
+rm -f suite62a.iob
+rm -f suite62a.lst
+rm -f suite62b.iob
+rm -f suite62b.lst
+asc12 suite63
+asc12 suite64
+asc12 suite65
+asc12 suite66
+asc12 suite67
+asc12 suite68
+asc12 suite70
+asc12 suite71
+asc12 suite72
+asc12 suite73
+asc12 suite74
+asc12 suiteioa
+asc12 load
+asc12 suite99
+diff asuite.tst asuite.std
+
+
+
+
+
+

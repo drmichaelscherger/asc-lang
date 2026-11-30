@@ -1,0 +1,4 @@
+@ECHO OFF
+c:\asc\source\vc\asc2\asc2\debug\asc2 -e %1.iob
+
+

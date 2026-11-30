@@ -1,0 +1,392 @@
+   1 main candidate
+	include    	
+   2 deflog (TRUE, 1);
+	shape_    	4096,1,1 1,0,0
+	main    	CANDIDATE
+	ident    	
+	temp_fxsc    	STMP$, 48, 0, 0, 16, CS$
+	entry_    	STMP$
+	temp_flsc    	SFTMP$, 61, 0, 8, 24, CS$
+	entry_    	SFTMP$
+	decl_fxsc    	OUTBF$, 7200, 0, 0, 16, CS$
+	entry_    	OUTBF$
+	decl_fxpa    	STACK$, 32, 0, 0, 32, CS$
+	entry_    	STACK$
+	decl_fxsc    	host_stack$, 1, 0, 0, 16, CS$
+	entry_    	host_stack$
+	temp_fxpa    	IPTMP$, 16, 16, 0, 16, CS$
+	temp_flpa    	RPTMP$, 15, 32, 8, 24, CS$
+	temp_lgpa    	LPTMP$, 17, 1, 0, 1, CS$
+	temp_lipa    	LITMP$, 5, 32, 0, 32, CS$
+	decl_lgpa    	TRUE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	FALSE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	IOMASK, 1, 1, 0, 1, CS$
+	decl_fxcn    	C10D$, 1, 10, 0, 16
+	entry_    	C10D$
+	decl_fxcn    	C8D$, 1, 8, 0, 16
+	entry_    	C8D$
+	decl_fxcn    	C2D$, 1, 2, 0, 16
+	entry_    	C2D$
+	decl_fxcn    	C1D$, 1, 1, 0, 16
+	entry_    	C1D$
+	decl_fxcn    	C0D$, 1, 0, 0, 16
+	entry_    	C0D$
+	decl_fxcn    	C16D$, 1, 16, 0, 16
+	entry_    	C16D$
+	decl_fxcn    	C48D$, 1, 48, 0, 16
+	entry_    	C48D$
+	decl_fxcn    	C45D$, 1, 45, 0, 16
+	entry_    	C45D$
+	decl_fxcn    	C32D$, 1, 32, 0, 16
+	entry_    	C32D$
+	decl_lgpa    	THEM, 1, 1, 0, 1, CS$
+	decl_fxpa    	LEX$, 1, 96, 0, 96, CS$
+	decl_fxpa    	LEX_VAL$, 1, 96, 0, 96, CS$
+	decl_lgpa    	LEX_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	GLOBAL_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	THEIR, 1, 1, 0, 1, CS$
+	decl_lgpa    	ITS, 1, 1, 0, 1, CS$
+	decl_lgpa    	THE, 1, 1, 0, 1, CS$
+	decl_lgpa    	AN, 1, 1, 0, 1, CS$
+	decl_lgpa    	A, 1, 1, 0, 1, CS$
+	decl_lgpa    	@, 1, 1, 0, 1, CS$
+	decl_fxsc    	PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	PA_PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	SC_PERFORM, 1, 1, 0, 1, CS$
+	decl_lgcn    	TRUE, 1, 1, 0, 1
+   3 
+   4 char parallel cand:96[$], prof:32[$], fname:96[$], comment:112[$];
+	decl_chpa    	CAND, 1, 96, 0, 96, CS$
+	decl_chpa    	PROF, 1, 32, 0, 32, CS$
+	decl_chpa    	FNAME, 1, 96, 0, 96, CS$
+	decl_chpa    	COMMENT, 1, 112, 0, 112, CS$
+   5 char parallel space:96[$];
+	decl_chpa    	SPACE, 1, 96, 0, 96, CS$
+   6 int parallel area[$,3];
+	decl_fxpa    	AREA, 3, 16, 0, 16, CS$
+   7 real parallel rank[$,4];
+	decl_flpa    	RANK, 4, 32, 8, 24, CS$
+   8 logical parallel cbi[$], bt[$], btt[$];
+	decl_lgpa    	CBI, 1, 1, 0, 1, CS$
+	decl_lgpa    	BT, 1, 1, 0, 1, CS$
+	decl_lgpa    	BTT, 1, 1, 0, 1, CS$
+   9 int scalar carea, ans, result;
+	decl_fxsc    	CAREA, 1, 0, 0, 16, CS$
+	entry_    	CAREA
+	decl_fxsc    	ANS, 1, 0, 0, 16, CS$
+	entry_    	ANS
+	decl_fxsc    	RESULT, 1, 0, 0, 16, CS$
+	entry_    	RESULT
+  10 index parallel xx[$], yy[$];
+	decl_lgpa    	XX, 1, 1, 0, 1, CS$
+	decl_lgpa    	YY, 1, 1, 0, 1, CS$
+  11 real scalar average, rsum, rcnt;
+	decl_flsc    	AVERAGE, 1, 0, 8, 24, CS$
+	entry_    	AVERAGE
+	decl_flsc    	RSUM, 1, 0, 8, 24, CS$
+	entry_    	RSUM
+	decl_flsc    	RCNT, 1, 0, 8, 24, CS$
+	entry_    	RCNT
+  12 
+  13 read cand[$] fname[$] rank[$,0] prof[$] comment[$] in cbi[$];
+	clr_array    	
+	alloc_    	THE
+	init_stack    	
+	beg_of_stmt     	13, 0
+	mul_fxsc    	C32D$, C0D$, STMP$+0
+  14 
+  15 bt[$] = cbi[$];
+	beg_read    	SYSOT, CBI, CAND,FNAME,RANK,PROF,COMMENT,
+	mvsc_fxsc    	C0D$, STMP$+1
+	mvsc_fxsc    	C0D$, STMP$+2
+	loop_    	PT$S1
+	read_ln    	SYSIN, STMP$+2, PT$R1
+	until_sc    	STMP$+2, PT$E1
+	read_chpa    	OUTBF$,C0D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C313D$, 1, 313, 0, 16
+	entry_    	C313D$
+	read_chpa    	OUTBF$,C313D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C626D$, 1, 626, 0, 16
+	entry_    	C626D$
+	read_chpa    	OUTBF$,C626D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C939D$, 1, 939, 0, 16
+	entry_    	C939D$
+	read_chpa    	OUTBF$,C939D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C1252D$, 1, 1252, 0, 16
+	entry_    	C1252D$
+	read_chpa    	OUTBF$,C1252D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C1565D$, 1, 1565, 0, 16
+	entry_    	C1565D$
+	read_chpa    	OUTBF$,C1565D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C1878D$, 1, 1878, 0, 16
+	entry_    	C1878D$
+	read_chpa    	OUTBF$,C1878D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C2191D$, 1, 2191, 0, 16
+	entry_    	C2191D$
+	read_chpa    	OUTBF$,C2191D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C2504D$, 1, 2504, 0, 16
+	entry_    	C2504D$
+	read_chpa    	OUTBF$,C2504D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C2817D$, 1, 2817, 0, 16
+	entry_    	C2817D$
+	read_chpa    	OUTBF$,C2817D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C3130D$, 1, 3130, 0, 16
+	entry_    	C3130D$
+	read_chpa    	OUTBF$,C3130D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C3443D$, 1, 3443, 0, 16
+	entry_    	C3443D$
+	read_chpa    	OUTBF$,C3443D$, STMP$+1, 96, PT$R1
+	decl_fxcn    	C3756D$, 1, 3756, 0, 16
+	entry_    	C3756D$
+	read_flpa    	OUTBF$,C3756D$, STMP$+1, 32, PT$R1
+	decl_fxcn    	C4069D$, 1, 4069, 0, 16
+	entry_    	C4069D$
+	read_flpa    	OUTBF$,C4069D$, STMP$+1, 32, PT$R1
+	decl_fxcn    	C4382D$, 1, 4382, 0, 16
+	entry_    	C4382D$
+	read_chpa    	OUTBF$,C4382D$, STMP$+1, 32, PT$R1
+	decl_fxcn    	C4695D$, 1, 4695, 0, 16
+	entry_    	C4695D$
+	read_chpa    	OUTBF$,C4695D$, STMP$+1, 32, PT$R1
+	decl_fxcn    	C5008D$, 1, 5008, 0, 16
+	entry_    	C5008D$
+	read_chpa    	OUTBF$,C5008D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C5321D$, 1, 5321, 0, 16
+	entry_    	C5321D$
+	read_chpa    	OUTBF$,C5321D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C5634D$, 1, 5634, 0, 16
+	entry_    	C5634D$
+	read_chpa    	OUTBF$,C5634D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C5947D$, 1, 5947, 0, 16
+	entry_    	C5947D$
+	read_chpa    	OUTBF$,C5947D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C6260D$, 1, 6260, 0, 16
+	entry_    	C6260D$
+	read_chpa    	OUTBF$,C6260D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C6573D$, 1, 6573, 0, 16
+	entry_    	C6573D$
+	read_chpa    	OUTBF$,C6573D$, STMP$+1, 112, PT$R1
+	decl_fxcn    	C6886D$, 1, 6886, 0, 16
+	entry_    	C6886D$
+	read_chpa    	OUTBF$,C6886D$, STMP$+1, 112, PT$R1
+	addfxsc    	STMP$+1, C1D$, STMP$+1
+	endloop    	PT$E1, PT$S1
+	gtfxsc    	STMP$+1, C313D$, STMP$+2
+	if_sc    	STMP$+2, PT$N1
+	msg    	SYSOT, ERROR - I/O BUFFER OVERFLOW ON READ - SOME DATA OVERWRITTEN.
+	else_sc    	PT$F1, PT$N1
+	endif_sc    	PT$F1
+	ioalloc2    	CBI, STMP$+1
+	expandchpa    	OUTBF$,C0D$, CAND, C16D$
+	input_chpa    	CAND,C0D$, C16D$
+	expandchpa    	OUTBF$,C313D$, CAND, C16D$
+	input_chpa    	CAND,C16D$, C16D$
+	expandchpa    	OUTBF$,C626D$, CAND, C16D$
+	input_chpa    	CAND,C32D$, C16D$
+	expandchpa    	OUTBF$,C939D$, CAND, C16D$
+	input_chpa    	CAND,C48D$, C16D$
+	decl_fxcn    	C64D$, 1, 64, 0, 16
+	entry_    	C64D$
+	expandchpa    	OUTBF$,C1252D$, CAND, C16D$
+	input_chpa    	CAND,C64D$, C16D$
+	decl_fxcn    	C80D$, 1, 80, 0, 16
+	entry_    	C80D$
+	expandchpa    	OUTBF$,C1565D$, CAND, C16D$
+	input_chpa    	CAND,C80D$, C16D$
+	expandchpa    	OUTBF$,C1878D$, FNAME, C16D$
+	input_chpa    	FNAME,C0D$, C16D$
+	expandchpa    	OUTBF$,C2191D$, FNAME, C16D$
+	input_chpa    	FNAME,C16D$, C16D$
+	expandchpa    	OUTBF$,C2504D$, FNAME, C16D$
+	input_chpa    	FNAME,C32D$, C16D$
+	expandchpa    	OUTBF$,C2817D$, FNAME, C16D$
+	input_chpa    	FNAME,C48D$, C16D$
+	expandchpa    	OUTBF$,C3130D$, FNAME, C16D$
+	input_chpa    	FNAME,C64D$, C16D$
+	expandchpa    	OUTBF$,C3443D$, FNAME, C16D$
+	input_chpa    	FNAME,C80D$, C16D$
+	add_fxsc    	STMP$+0, C0D$, STMP$+3
+	expandflpa    	OUTBF$,C3756D$, RANK, C16D$
+	input_flpa    	RANK,STMP$+3, C16D$
+	add_fxsc    	STMP$+0, C16D$, STMP$+4
+	expandflpa    	OUTBF$,C4069D$, RANK, C16D$
+	input_flpa    	RANK,STMP$+4, C16D$
+	expandchpa    	OUTBF$,C4382D$, PROF, C16D$
+	input_chpa    	PROF,C0D$, C16D$
+	expandchpa    	OUTBF$,C4695D$, PROF, C16D$
+	input_chpa    	PROF,C16D$, C16D$
+	expandchpa    	OUTBF$,C5008D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C0D$, C16D$
+	expandchpa    	OUTBF$,C5321D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C16D$, C16D$
+	expandchpa    	OUTBF$,C5634D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C32D$, C16D$
+	expandchpa    	OUTBF$,C5947D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C48D$, C16D$
+	expandchpa    	OUTBF$,C6260D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C64D$, C16D$
+	expandchpa    	OUTBF$,C6573D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C80D$, C16D$
+	decl_fxcn    	C96D$, 1, 96, 0, 16
+	entry_    	C96D$
+	expandchpa    	OUTBF$,C6886D$, COMMENT, C16D$
+	input_chpa    	COMMENT,C96D$, C16D$
+	endread_    	
+	beg_of_stmt     	15, 0
+	mvpa_lgpa    	CBI, THEM
+	mvpa_lgpa    	CBI, BT
+  16 while xx in bt[$]
+	beg_of_stmt     	16, 0
+	setscope    	WI$S1
+	begwhile    	WI$R1
+  17    if cand[xx] .eq. cand[$] then
+	mvpa_lgpa    	BT, THEM
+	while    	BT, XX, WI$E1
+	mvpa_lgpa    	XX, ITS
+	beg_of_stmt     	17, 0
+	begif    	IF$S1
+	mvpa_ch    	CAND, STMP$+0, XX, C96D$
+	mvsc_lgmm    	THE, STMP$+0, CAND
+	eq_ch    	STMP$+0, CAND, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+  18       rsum = sum(rank[$,0]);
+	if_pa    	LPTMP$+0, ELS$1
+	beg_of_stmt     	18, 0
+	mul_fxsc    	C32D$, C0D$, STMP$+0
+	sum_flsc    	RANK,STMP$+0 , SFTMP$+0
+	mvsc_flsc    	SFTMP$+0, RSUM
+  19       rcnt = count(them);
+	beg_of_stmt     	19, 0
+	count_sc    	THEM , STMP$+0
+	float_fxsc    	STMP$+0, SFTMP$+0
+	mvsc_flsc    	SFTMP$+0, RCNT
+  20       average = rsum / rcnt;
+	beg_of_stmt     	20, 0
+	div_flsc    	RSUM, RCNT, SFTMP$+0
+	mvsc_flsc    	SFTMP$+0, AVERAGE
+  21       rank[$,1] = average;
+	beg_of_stmt     	21, 0
+	mul_fxsc    	C32D$, C1D$, STMP$+0
+	mvsc_flpa    	AVERAGE, RANK,STMP$+0, C32D$
+  22       rank[$,2] = rcnt;
+	beg_of_stmt     	22, 0
+	mul_fxsc    	C32D$, C2D$, STMP$+0
+	mvsc_flpa    	RCNT, RANK,STMP$+0, C32D$
+  23       release them from bt[$];
+	beg_of_stmt     	23, 0
+  24    endif;
+	release_pa    	THEM, BT
+	beg_of_stmt     	24, 0
+	label    	ELS$1
+	endif_pa    	IF$E1
+  25 endwhile xx;
+	beg_of_stmt     	25, 0
+	endwhile    	WI$E1, WI$R1
+  26 btt[$] = cbi[$];
+	beg_of_stmt     	26, 0
+	mvpa_lgpa    	CBI, THEM
+	mvpa_lgpa    	CBI, BTT
+  27 clear xx[$];
+	beg_of_stmt     	27, 0
+	clear_lgpa    	XX
+  28 while xx in btt[$]
+	beg_of_stmt     	28, 0
+	setscope    	WI$S2
+	begwhile    	WI$R2
+  29    if btt[$] then
+	mvpa_lgpa    	BTT, THEM
+	while    	BTT, XX, WI$E2
+	mvpa_lgpa    	XX, ITS
+	beg_of_stmt     	29, 0
+	begif    	IF$S2
+	mvpa_lgpa    	BTT, THEM
+  30    clear yy[$];
+	if_pa    	BTT, ELS$2
+	beg_of_stmt     	30, 0
+	clear_lgpa    	YY
+  31    yy[$] = mindex(rank[$,1]);
+	beg_of_stmt     	31, 0
+	mul_fxsc    	C32D$, C1D$, STMP$+0
+	mindexflpa    	RANK,STMP$+0, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+	mvpa_lgpa    	LPTMP$+0, YY
+  32    endif;
+	beg_of_stmt     	32, 0
+	label    	ELS$2
+	endif_pa    	IF$E2
+  33    msg "Candidate " cand[yy] " has a rank of " rank[yy,1] " by " rank[yy,2] " pe
+	beg_of_stmt     	33, 0
+
+	msg_     	SYSOT, Candidate 
+
+	mvpa_ch    	CAND, STMP$+0, YY, C96D$
+
+	mvsc_lgmm    	THE, STMP$+0, CAND
+
+	dump_ch    	SYSOT, STMP$+0, CS$
+
+	msg_     	SYSOT,  has a rank of 
+
+	mul_fxsc    	C32D$, C1D$, STMP$+6
+
+	mvpa_fl    	RANK,STMP$+6, SFTMP$+0, YY, C32D$
+
+	mvsc_lgmm    	THE, SFTMP$+0, RANK,STMP$+6
+
+	dump_flsc    	SYSOT, SFTMP$+0, CS$
+
+	msg_     	SYSOT,  by 
+
+	mul_fxsc    	C32D$, C2D$, STMP$+7
+ople.";
+	mvpa_fl    	RANK,STMP$+7, SFTMP$+2, YY, C32D$
+	mvsc_lgmm    	THE, SFTMP$+2, RANK,STMP$+7
+	dump_flsc    	SYSOT, SFTMP$+2, CS$
+	msg_     	SYSOT,  people.
+  34    if cand[yy] .eq. cand[$] then
+	print_nl    	SYSOT
+	beg_of_stmt     	34, 0
+	begif    	IF$S3
+	mvpa_ch    	CAND, STMP$+0, YY, C96D$
+	mvsc_lgmm    	THE, STMP$+0, CAND
+	eq_ch    	STMP$+0, CAND, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+  35       release them from btt[$];
+	if_pa    	LPTMP$+0, ELS$3
+	beg_of_stmt     	35, 0
+  36       output space[$] comment[$] in them;
+	release_pa    	THEM, BTT
+	beg_of_stmt     	36, 0
+  37    endif;
+	mvpa_lgpa    	THEM, LPTMP$+0
+	loop_    	PT$S2
+	until_pa    	LPTMP$+0, PT$E2
+	stack_scope_    	LPTMP$+0
+	get_    	LPTMP$+0, LPTMP$+1, PT$G2
+	mvpa_chsc    	SPACE, STMP$+1, LPTMP$+1, C96D$
+	dump_chsc    	SYSOT, STMP$+1, CS$
+	print_del    	SYSOT
+	decl_fxcn    	C112D$, 1, 112, 0, 16
+	entry_    	C112D$
+	mvpa_chsc    	COMMENT, STMP$+7, LPTMP$+1, C112D$
+	dump_chsc    	SYSOT, STMP$+7, CS$
+	print_del    	SYSOT
+	print_nl    	SYSOT
+	pop_scope    	
+	release    	LPTMP$+1, LPTMP$+0
+	endget    	PT$G2
+	endloop    	PT$E2, PT$S2
+	beg_of_stmt     	37, 0
+	label    	ELS$3
+	endif_pa    	IF$E3
+  38 endwhile xx;
+	beg_of_stmt     	38, 0
+	endwhile    	WI$E2, WI$R2
+  39 
+  40 end;
+	beg_of_stmt     	40, 0
+	label_    	$EXIT$
+	stop_    	
+	endmain    	CANDIDATE
+  41 
+  42 ÿ

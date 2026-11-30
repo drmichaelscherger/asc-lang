@@ -1,0 +1,196 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ASC",
+  "scopeName": "source.asc",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#routine-declarations" },
+    { "include": "#constant-definitions" },
+    { "include": "#numbers" },
+    { "include": "#predefined-constants" },
+    { "include": "#predefined-types" },
+    { "include": "#storage-modifiers" },
+    { "include": "#keywords" },
+    { "include": "#predefined-routines" },
+    { "include": "#routine-calls" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.block.asc",
+      "begin": "/\\*",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.begin.asc" }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.comment.end.asc" }
+      },
+      "patterns": [
+        { "include": "#comments" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.asc",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.asc" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.asc" }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.asc",
+          "match": "\\\\(?:[\"\\\\nrt0]|u\\{[0-9A-Fa-f]{1,6}\\})"
+        },
+        {
+          "name": "invalid.illegal.escape.asc",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "routine-declarations": {
+      "patterns": [
+        {
+          "match": "\\b(main|procedure|function)\\s+([A-Za-z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.asc" },
+            "2": { "name": "entity.name.function.asc" }
+          }
+        }
+      ]
+    },
+    "constant-definitions": {
+      "patterns": [
+        {
+          "match": "\\b(defint|defreal|deflog|defstr)(\\s*\\()(\\s*)([A-Za-z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.constant.asc" },
+            "2": { "name": "punctuation.section.parens.begin.asc" },
+            "4": { "name": "entity.name.constant.asc" }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.real.asc",
+          "match": "(?<![A-Za-z0-9_])[+-]?(?:(?:[0-9]+\\.[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.integer.binary.asc",
+          "match": "(?<![A-Za-z0-9_])[+-]?0b[01]+(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.integer.octal.asc",
+          "match": "(?<![A-Za-z0-9_])[+-]?0o[0-7]+(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.integer.hexadecimal.asc",
+          "match": "(?<![A-Za-z0-9_])[+-]?0x[0-9A-Fa-f]+(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.integer.decimal.asc",
+          "match": "(?<![A-Za-z0-9_])[+-]?[0-9]+(?![A-Za-z0-9_])"
+        }
+      ]
+    },
+    "predefined-constants": {
+      "name": "constant.language.asc",
+      "match": "\\b(?:false|maxint|stderr|stdin|stdout|true)\\b"
+    },
+    "predefined-types": {
+      "name": "storage.type.asc",
+      "match": "\\b(?:index|int|logical|real|string)\\b"
+    },
+    "storage-modifiers": {
+      "name": "storage.modifier.asc",
+      "match": "\\b(?:parallel|scalar|var)\\b"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.asc",
+          "match": "\\b(?:allocate|any|downto|during|else|elsenany|end|endany|endallocate|endfor|endfunction|endget|endif|endifany|endloop|endnext|endprocedure|endsetscope|endstack|endwhile|for|function|get|if|ifany|loop|main|nany|next|procedure|release|return|setscope|stack|stop|then|to|until|while)\\b"
+        },
+        {
+          "name": "keyword.declaration.constant.asc",
+          "match": "\\b(?:defint|deflog|defreal|defstr)\\b"
+        },
+        {
+          "name": "keyword.declaration.asc",
+          "match": "\\b(?:associate|returns)\\b"
+        },
+        {
+          "name": "keyword.operator.word.asc",
+          "match": "\\b(?:from|in|with)\\b"
+        }
+      ]
+    },
+    "predefined-routines": {
+      "name": "support.function.asc",
+      "match": "\\b(?:abs|arctan|chr|close|cos|count|eof|eoln|exp|ln|maxdex|maxval|mindex|minval|nthdex|nthval|odd|open|ord|pred|read|readln|round|sin|sqrt|succ|trunc|write|writeln)(?=\\s*\\()"
+    },
+    "routine-calls": {
+      "name": "entity.name.function.call.asc",
+      "match": "\\b[A-Za-z][A-Za-z0-9_]*(?=\\s*\\()"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.asc",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.asc",
+          "match": "&&|\\|\\||\\^\\^|!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.asc",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.bitwise.asc",
+          "match": "[~&|^]"
+        },
+        {
+          "name": "keyword.operator.assignment.asc",
+          "match": "="
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "variable.language.parallel-dimension.asc",
+          "match": "\\$"
+        },
+        {
+          "name": "punctuation.terminator.statement.asc",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.asc",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.parens.asc",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.section.brackets.asc",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.braces.asc",
+          "match": "[{}]"
+        }
+      ]
+    }
+  }
+}

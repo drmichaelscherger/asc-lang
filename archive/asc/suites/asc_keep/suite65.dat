@@ -1,0 +1,18 @@
+sylvia is_a dog
+cheeta is_a cat
+cheeta eats dogs
+tiger  is_a cat
+tiger  eats people
+cat    eats fish
+sylvia is_a carniv
+cat    is_a mammal
+carniv eats meat
+cat    eats mice
+carniv is_a cheeta
+
+
+
+
+
+
+

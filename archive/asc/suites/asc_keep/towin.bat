@@ -1,0 +1,3 @@
+cd c:\windows
+exit
+

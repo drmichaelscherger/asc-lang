@@ -1,0 +1,2 @@
+../../asc2/debug/asc2 -e $1.iob < $1.dat
+

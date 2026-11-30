@@ -1,0 +1,198 @@
+   1 main asc_shapes
+	include    	
+   2         int parallel ST[$];
+	shape_    	4096,1,1 1,0,0
+	main    	ASC_SHAPES
+	ident    	
+	temp_fxsc    	STMP$, 48, 0, 0, 16, CS$
+	entry_    	STMP$
+	temp_flsc    	SFTMP$, 61, 0, 8, 24, CS$
+	entry_    	SFTMP$
+	decl_fxsc    	OUTBF$, 7200, 0, 0, 16, CS$
+	entry_    	OUTBF$
+	decl_fxpa    	STACK$, 32, 0, 0, 32, CS$
+	entry_    	STACK$
+	decl_fxsc    	host_stack$, 1, 0, 0, 16, CS$
+	entry_    	host_stack$
+	temp_fxpa    	IPTMP$, 16, 16, 0, 16, CS$
+	temp_flpa    	RPTMP$, 15, 32, 8, 24, CS$
+	temp_lgpa    	LPTMP$, 17, 1, 0, 1, CS$
+	temp_lipa    	LITMP$, 5, 32, 0, 32, CS$
+	decl_lgpa    	TRUE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	FALSE$, 1, 1, 0, 1, CS$
+	decl_lgpa    	IOMASK, 1, 1, 0, 1, CS$
+	decl_fxcn    	C10D$, 1, 10, 0, 16
+	entry_    	C10D$
+	decl_fxcn    	C8D$, 1, 8, 0, 16
+	entry_    	C8D$
+	decl_fxcn    	C2D$, 1, 2, 0, 16
+	entry_    	C2D$
+	decl_fxcn    	C1D$, 1, 1, 0, 16
+	entry_    	C1D$
+	decl_fxcn    	C0D$, 1, 0, 0, 16
+	entry_    	C0D$
+	decl_fxcn    	C16D$, 1, 16, 0, 16
+	entry_    	C16D$
+	decl_fxcn    	C48D$, 1, 48, 0, 16
+	entry_    	C48D$
+	decl_fxcn    	C45D$, 1, 45, 0, 16
+	entry_    	C45D$
+	decl_fxcn    	C32D$, 1, 32, 0, 16
+	entry_    	C32D$
+	decl_lgpa    	THEM, 1, 1, 0, 1, CS$
+	decl_fxpa    	LEX$, 1, 96, 0, 96, CS$
+	decl_fxpa    	LEX_VAL$, 1, 96, 0, 96, CS$
+	decl_lgpa    	LEX_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	GLOBAL_BI$, 1, 1, 0, 1, CS$
+	decl_lgpa    	THEIR, 1, 1, 0, 1, CS$
+	decl_lgpa    	ITS, 1, 1, 0, 1, CS$
+	decl_lgpa    	THE, 1, 1, 0, 1, CS$
+	decl_lgpa    	AN, 1, 1, 0, 1, CS$
+	decl_lgpa    	A, 1, 1, 0, 1, CS$
+	decl_lgpa    	@, 1, 1, 0, 1, CS$
+	decl_fxsc    	PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	PA_PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	SC_PERFORM, 1, 1, 0, 1, CS$
+	decl_fxsc    	HANDLE$, 2, 0, 0, 16, CS$
+	decl_fxpa    	ST, 1, 16, 0, 16, CS$
+   3 	int parallel XXX[$];
+	decl_fxpa    	XXX, 1, 16, 0, 16, CS$
+   4 	int parallel YYY[$];
+	decl_fxpa    	YYY, 1, 16, 0, 16, CS$
+   5 	int parallel COLOR[$];
+	decl_fxpa    	COLOR, 1, 16, 0, 16, CS$
+   6 	int parallel RADIUS[$];
+	decl_fxpa    	RADIUS, 1, 16, 0, 16, CS$
+   7 	int parallel LENGTH[$];
+	decl_fxpa    	LENGTH, 1, 16, 0, 16, CS$
+   8 	int parallel WIDTH[$];
+	decl_fxpa    	WIDTH, 1, 16, 0, 16, CS$
+   9         int parallel BASE[$];
+	decl_fxpa    	BASE, 1, 16, 0, 16, CS$
+  10         int parallel HEIGHT[$];
+	decl_fxpa    	HEIGHT, 1, 16, 0, 16, CS$
+  11 	int parallel AREA[$];
+	decl_fxpa    	AREA, 1, 16, 0, 16, CS$
+  12 
+  13 	define (CIRCLE, 0);
+	decl_fxcn    	CIRCLE, 1, 0, 0, 16
+	entry_    	CIRCLE
+  14 	define (RECTANGLE, 1);
+	decl_fxcn    	RECTANGLE, 1, 1, 0, 16
+	entry_    	RECTANGLE
+  15 	define (TRIANGLE, 2);
+	decl_fxcn    	TRIANGLE, 1, 2, 0, 16
+	entry_    	TRIANGLE
+  16 
+  17 	logical parallel image[$];
+	decl_lgpa    	IMAGE, 1, 1, 0, 1, CS$
+  18 	index parallel xx[$];
+	decl_lgpa    	XX, 1, 1, 0, 1, CS$
+  19 
+  20 	load("asc_shapes","dat",image[$]);
+	clr_array    	
+	alloc_    	THE
+	init_stack    	
+	beg_of_stmt     	20, 0
+	decl_chcn    	Casc_shapesS$, 1, asc_shapes, 0, 80
+	decl_chcn    	CdatS$, 1, dat, 0, 24
+	decl_fxcn    	INPT$, 1, 4, 0, 16
+	open_    	Casc_shapesS$ CdatS$, INPT$, HANDLE$,C0D$, HANDLE$,C1D$
+	load_    	HANDLE$,C0D$, IMAGE
+	close_    	HANDLE$,C0D$
+  21 	msg image[$];
+	beg_of_stmt     	21, 0
+	print_nl    	SYSOT
+	dump_lgpa    	SYSOT, IMAGE, CS$
+	print_nl    	SYSOT
+  22 /*
+  23         msg ST[$];
+  24 	msg X[$], Y[$], COLOR[$];
+  25 	msg RADIUS[$], LENGTH[$], WIDTH[$];
+  26 */
+  27 	setscope image[$]
+	print_nl    	SYSOT
+	beg_of_stmt     	27, 0
+  28 
+  29         if ST[$] .eq. CIRCLE then
+	mvpa_lgpa    	IMAGE, THEM
+	stack_scope    	IMAGE
+	beg_of_stmt     	29, 0
+	begif    	IF$S1
+	eq_fxcr    	ST, CIRCLE, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+  30 		AREA[$] = 3.14159 * RADIUS[$] * RADIUS[$];
+	if_pa    	LPTMP$+0, ELS$1
+	beg_of_stmt     	30, 0
+	decl_flcn    	C3.14159F$, 1, 3.14159, 0, 32
+	entry_    	C3.14159F$
+	fix_flcn    	C3.14159F$, STMP$+0
+	mul_fxcl    	STMP$+0, RADIUS, IPTMP$+0
+	mul_fxpa    	IPTMP$+0, RADIUS, IPTMP$+32
+	mvpa_fxpa    	IPTMP$+32, AREA
+  31         else
+	beg_of_stmt     	31, 0
+	label    	ELS$1
+	else_pa    	IF$E1
+  32                 if ST[$] .eq. RECTANGLE then
+	beg_of_stmt     	32, 0
+	begif    	IF$S2
+	eq_fxcr    	ST, RECTANGLE, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+  33                         AREA[$] = LENGTH[$] * WIDTH[$];
+	if_pa    	LPTMP$+0, ELS$2
+	beg_of_stmt     	33, 0
+	mul_fxpa    	LENGTH, WIDTH, IPTMP$+0
+	mvpa_fxpa    	IPTMP$+0, AREA
+  34                 else
+	beg_of_stmt     	34, 0
+	label    	ELS$2
+	else_pa    	IF$E2
+  35                         if ST[$] .eq. TRIANGLE then
+	beg_of_stmt     	35, 0
+	begif    	IF$S3
+	eq_fxcr    	ST, TRIANGLE, LPTMP$+0
+	mvpa_lgpa    	LPTMP$+0, THEM
+  36                                 AREA[$] = BASE[$] * HEIGHT[$] / 2;
+	if_pa    	LPTMP$+0, ELS$3
+	beg_of_stmt     	36, 0
+	mul_fxpa    	BASE, HEIGHT, IPTMP$+0
+	mvsc_fxpa    	C2D$, IPTMP$+32, C32D$
+	div_fxpa    	IPTMP$+0, IPTMP$+32, IPTMP$+64
+	mvpa_fxpa    	IPTMP$+64, AREA
+  37                         endif;
+	beg_of_stmt     	37, 0
+	label    	ELS$3
+	endif_pa    	IF$E3
+  38                 endif;
+	beg_of_stmt     	38, 0
+	endif_pa    	IF$E2
+  39 	endif;
+	beg_of_stmt     	39, 0
+	endif_pa    	IF$E1
+  40 
+  41 	endsetscope;
+	beg_of_stmt     	41, 0
+	pop_scope    	
+  42 	
+  43 	msg AREA[$];
+	beg_of_stmt     	43, 0
+	print_nl    	SYSOT
+	dump_fxpa    	SYSOT, AREA, CS$
+	print_nl    	SYSOT
+  44 
+  45 	store("asc_shapes", "out", image[$]);
+	print_nl    	SYSOT
+	beg_of_stmt     	45, 0
+	decl_chcn    	CoutS$, 1, out, 0, 24
+	decl_fxcn    	OTPT$, 1, 2, 0, 16
+	open_    	Casc_shapesS$ CoutS$, OTPT$, HANDLE$,C0D$, HANDLE$,C1D$
+	store_    	HANDLE$,C0D$, IMAGE
+	close_    	HANDLE$,C0D$
+  46 end;
+	beg_of_stmt     	46, 0
+	label_    	$EXIT$
+	stop_    	
+	endmain    	ASC_SHAPES
+  47 
+  48 ÿ

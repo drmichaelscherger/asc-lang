@@ -1,0 +1,41 @@
+Microsoft Visual Studio Solution File, Format Version 7.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "asc1", "asc1\asc1.vcproj", "{CFA38F9B-CCF8-44DC-AB7A-5DD6764B30E3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "asc2", "asc2\asc2.vcproj", "{647D6E06-AA57-4CBF-B1F9-20ECCF3615F3}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 3
+		SccLocalPath0 = .
+		CanCheckoutShared = false
+		SolutionUniqueID = {BBD75FAC-C00E-4A48-8414-337ECED71DFA}
+		SccProjectUniqueName1 = asc1\\asc1.vcproj
+		SccProjectName1 = \u0022$/ASC/asc1\u0022,\u0020TPAAAAAA
+		SccLocalPath1 = asc1
+		CanCheckoutShared = false
+		SccProjectUniqueName2 = asc2\\asc2.vcproj
+		SccProjectName2 = \u0022$/ASC/asc2\u0022,\u0020MSAAAAAA
+		SccLocalPath2 = asc2
+		CanCheckoutShared = false
+	EndGlobalSection
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Debug
+		ConfigName.1 = Release
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{CFA38F9B-CCF8-44DC-AB7A-5DD6764B30E3}.Debug.ActiveCfg = Debug|Win32
+		{CFA38F9B-CCF8-44DC-AB7A-5DD6764B30E3}.Debug.Build.0 = Debug|Win32
+		{CFA38F9B-CCF8-44DC-AB7A-5DD6764B30E3}.Release.ActiveCfg = Release|Win32
+		{CFA38F9B-CCF8-44DC-AB7A-5DD6764B30E3}.Release.Build.0 = Release|Win32
+		{647D6E06-AA57-4CBF-B1F9-20ECCF3615F3}.Debug.ActiveCfg = Debug|Win32
+		{647D6E06-AA57-4CBF-B1F9-20ECCF3615F3}.Debug.Build.0 = Debug|Win32
+		{647D6E06-AA57-4CBF-B1F9-20ECCF3615F3}.Release.ActiveCfg = Release|Win32
+		{647D6E06-AA57-4CBF-B1F9-20ECCF3615F3}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

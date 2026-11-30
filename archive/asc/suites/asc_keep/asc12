@@ -1,0 +1,5 @@
+../../asc1/debug/asc1 -e $1.asc >> asuite.tst
+../../asc2/debug/asc2 -e $1.iob < $1.dat >> asuite.tst
+rm -f $1.iob
+rm -f $1.lst
+
