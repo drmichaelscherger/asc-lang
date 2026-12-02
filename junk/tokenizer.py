@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import sys
 import argparse
+import subprocess
 
 
 @dataclass
@@ -240,7 +241,8 @@ if __name__ == "__main__":
     cmdline_parser = argparse.ArgumentParser(description="ASC Compiler")
     cmdline_parser.add_argument("source_file", type=str, help="ASC source file")
     cmdline_parser.add_argument("--target", default="cpu", choices=["cpu", "cpu-simd", "gpu"], help="Execution target")
-    cmdline_parser.add_argument("--output", "-o", type=Path, default="out.ll", help="Output file path")
+    cmdline_parser.add_argument("--output", "-o", type=Path, default="a.ll", help="Output file path")
+    cmdline_parser.add_argument("--exe", type=Path, default="a.out", help="Executable file path")
     cmdline_args = cmdline_parser.parse_args()
 
     symbol_table = {"a": "%a", "b": "%b"}
@@ -248,11 +250,29 @@ if __name__ == "__main__":
 
     source = Path(cmdline_args.source_file).read_text(encoding="utf-8")
 
-    name, initializer, expression = parse_program(source)
-    symbol_table[name] = emit_expr(initializer, instructions, symbol_table)
-    result = emit_expr(expression, instructions, symbol_table)
+    try:
+        name, initializer, expression = parse_program(source)
+        symbol_table[name] = emit_expr(initializer, instructions, symbol_table)
+        result = emit_expr(expression, instructions, symbol_table)
+    except SyntaxError as error:
+        print(f"{cmdline_args.source_file}: {error}", file=sys.stderr)
+        raise SystemExit(1)
 
-    print("define i64 @asc_add(i64 %a, i64 %b) {")
-    print("\n".join(instructions))
-    print(f"  ret i64 {result}")
-    print("}")
+    llvm_ir = ""
+    llvm_ir += "define i64 @asc_add(i64 %a, i64 %b) {" + "\n"
+    llvm_ir += "\n".join(instructions) + "\n"
+    llvm_ir += f"  ret i64 {result}" + "\n"
+    llvm_ir += "}" + "\n"
+
+
+    outfp = Path(cmdline_args.output)
+    bytes_written = outfp.write_text(llvm_ir, encoding="utf-8")
+    if bytes_written != len(llvm_ir):
+        raise OSError(f"Incomplete write: expected {len(llvm_ir)} bytes, wrote {bytes_written}")
+
+
+    subprocess.run(
+        ["clang", "driver.c", str(cmdline_args.output), "-o", str(cmdline_args.exe)],
+        check=True,    
+        )
+
