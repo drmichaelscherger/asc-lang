@@ -22,10 +22,20 @@ class Binary:
 class Name:
     name: str
 
+
+@dataclass
+class WriteLn:
+    expression: Integer | Binary | Name
+
+
 class Token(NamedTuple):
     kind  : str
     value : int | str
     pos   : int
+
+
+
+
 
 
 def emit_expr(
@@ -68,9 +78,10 @@ def tokenize(
         ("SKIP",        r"[ \t\r\n]+"),             # Whitespace (ignored)
         ("ASSIGN",      r"="),                      # Assign
         ("LET",         r"\blet\b"),                # LET
+        ("WRITELN",     r"\bwriteln\b"),            # WriteLn
         ("IDENT",       r"[A-Za-z_][A-Za-z0-9_]*"), # Identifiers
         ("SEMICOLON",   r"\;"),                     # Semicolon
-        ("MISMATCH",    r"."),                         # Any other character
+        ("MISMATCH",    r"."),                      # Any other character
     ]
     
     tok_regex = "|".join(f"(?P<{name}>{pattern})" for name, pattern in token_specification)
@@ -218,20 +229,64 @@ def parse_declaration(
 
 def parse_program(source:str):
     tokens = tokenize(source)
-    name, initializer, next_index = parse_declaration(tokens, 0, symbol_table)
-    if next_index == len(tokens):
-        raise SyntaxError("Expected ';' at end of input")
-    if tokens[next_index].kind != "SEMICOLON":
-        raise SyntaxError(f"Missing semicolon at index {tokens[next_index].pos}")
+    index = 0;
+    declarations = []
 
-    expression, next_index = parse_addition(tokens, next_index+1, symbol_table)
-    if next_index != len(tokens):
-        raise SyntaxError(f"Unexpected token at index {tokens[next_index].pos}")
+    while index < len(tokens) and tokens[index].kind == "LET":
+        name, initializer, index = parse_declaration(tokens, index, symbol_table)
+        if index == len(tokens):
+            raise SyntaxError("Expected ';' at end of input")
+        if tokens[index].kind != "SEMICOLON":
+            raise SyntaxError(f"Missing semicolon at index {tokens[index].pos}")
+
+        declarations.append((name, initializer))
+        index += 1
+
+    expression, index = parse_addition(tokens, index, symbol_table)
+    if index != len(tokens):
+        raise SyntaxError(f"Unexpected token at index {tokens[index].pos}")
 
 
-    return name, initializer, expression
+    return declarations, expression
 
+def parse_writeln(tokens,
+                  index,
+                  symbol_table
+                  ):
 
+    # check for WRITELN token...if ok, consume token
+    if index >= len(tokens):
+        raise SyntaxError ("Expected 'writeln' at end of input")
+    if tokens[index].kind != "WRITELN":
+        raise SyntaxError("Expected 'writeln'")
+    index += 1
+
+    # check for LPAREN token...if ok, consume token
+    if index >= len(tokens):
+        raise SyntaxError("Expected '(' at end of input")
+    if tokens[index].kind != "LPAREN":
+        raise SyntaxError(f"Expected '(' at position {tokens[index].pos}")
+    index += 1
+
+    # parse expression
+    expression, index = parse_addition(tokens, index, symbol_table)
+
+    # check for RPAREN token...if ok, consume token
+    if index >= len(tokens):
+        raise SyntaxError(f"Expected ')' at end of input")
+    if tokens[index].kind != "RPAREN":
+        raise SyntaxError(f"Missing ')' at index {tokens[index].pos}")
+    index += 1
+
+    # check for SEMICOLON token...if ok, consume token
+    if index >= len(tokens):
+        raise SyntaxError(f"Missing ';' at end of input")
+    if tokens[index].kind != "SEMICOLON":
+        raise SyntaxError(f"Expected ';' at position {tokens[index].pos}")
+    index += 1
+
+    # return WRITELN expression and index
+    return WriteLn(expression), index
 
 
 
@@ -240,39 +295,70 @@ def parse_program(source:str):
 if __name__ == "__main__":
     cmdline_parser = argparse.ArgumentParser(description="ASC Compiler")
     cmdline_parser.add_argument("source_file", type=str, help="ASC source file")
-    cmdline_parser.add_argument("--target", default="cpu", choices=["cpu", "cpu-simd", "gpu"], help="Execution target")
+    cmdline_parser.add_argument("--target", default="cpu", choices=["cpu"], help="Execution target")
     cmdline_parser.add_argument("--output", "-o", type=Path, default="a.ll", help="Output file path")
     cmdline_parser.add_argument("--exe", type=Path, default="a.out", help="Executable file path")
     cmdline_args = cmdline_parser.parse_args()
-
-    symbol_table = {"a": "%a", "b": "%b"}
-    instructions: list[str] = []
-
     source = Path(cmdline_args.source_file).read_text(encoding="utf-8")
 
-    try:
-        name, initializer, expression = parse_program(source)
-        symbol_table[name] = emit_expr(initializer, instructions, symbol_table)
-        result = emit_expr(expression, instructions, symbol_table)
-    except SyntaxError as error:
-        print(f"{cmdline_args.source_file}: {error}", file=sys.stderr)
-        raise SystemExit(1)
+    symbol_table: dict[str,str] = {}
+    instructions: list[str] = []
 
-    llvm_ir = ""
-    llvm_ir += "define i64 @asc_add(i64 %a, i64 %b) {" + "\n"
-    llvm_ir += "\n".join(instructions) + "\n"
-    llvm_ir += f"  ret i64 {result}" + "\n"
-    llvm_ir += "}" + "\n"
+    tokens = tokenize(source)
+    index = 0;
+    declarations = []
+    print(tokens)
 
 
-    outfp = Path(cmdline_args.output)
-    bytes_written = outfp.write_text(llvm_ir, encoding="utf-8")
-    if bytes_written != len(llvm_ir):
-        raise OSError(f"Incomplete write: expected {len(llvm_ir)} bytes, wrote {bytes_written}")
+    expression, index = parse_writeln(tokens, index, symbol_table)
+
+    print(expression)
+    print(index)
+
+#     try:
+#         declarations, expression = parse_program(source)
+
+#         for name, initializer in declarations:
+#             if name in symbol_table:
+#                 raise SyntaxError(f"Duplicate identifier {name}")
+#             else:
+#                 operand = emit_expr(initializer, instructions, symbol_table)
+#                 symbol_table[name] = operand
+
+#         result = emit_expr(expression, instructions, symbol_table)
+#     except SyntaxError as error:
+#         print(f"{cmdline_args.source_file}: {error}", file=sys.stderr)
+#         raise SystemExit(1)
+
+#     llvm_ir = ""
+#     llvm_ir += "define i64 @asc_add() {" + "\n"
+#     llvm_ir += "\n".join(instructions) + "\n"
+#     llvm_ir += f"  ret i64 {result}" + "\n"
+#     llvm_ir += "}" + "\n"
+#     llvm_ir += "\n"
+#     llvm_ir += "declare i32 @printf(ptr, ...)" + "\n"
+#     llvm_ir += "\n"
+#     llvm_ir += r'@.str = private unnamed_addr constant [12 x i8] c"Value: %ld\0A\00", align 1' + "\n"
+#     llvm_ir += "\n"
+#     llvm_ir += "define i32 @main() {" + "\n"
+#     llvm_ir += "  %sum = call i64 @asc_add()" + "\n"
+#     llvm_ir += "  %retval = call i32 (ptr, ...) @printf(ptr @.str, i64 %sum)" + "\n"
+#     llvm_ir += "  ret i32 0" + "\n"
+#     llvm_ir += "}" + "\n"
+#     llvm_ir += "\n"
 
 
-    subprocess.run(
-        ["clang", "driver.c", str(cmdline_args.output), "-o", str(cmdline_args.exe)],
-        check=True,    
-        )
+# #    print(llvm_ir)
+
+
+#     outfp = Path(cmdline_args.output)
+#     chars_written = outfp.write_text(llvm_ir, encoding="utf-8")
+#     if chars_written != len(llvm_ir):
+#         raise OSError(f"Incomplete write: expected {len(llvm_ir)} bytes, wrote {chars_written}")
+
+
+#     subprocess.run(
+#         ["clang", str(cmdline_args.output), "-o", str(cmdline_args.exe)],
+#         check=True,    
+#         )
 
