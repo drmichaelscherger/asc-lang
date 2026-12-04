@@ -1,6 +1,6 @@
 # ASC v0.1 conformance programs
 
-These programs were written from the [ASC v0.1 specification](../docs/ASC-Language-Specification-v0.1.md). Each source is a standalone compilation unit. The compiler front end supports syntax and semantic checks. Executable generation is pending.
+These programs were written from the [ASC v0.1 specification](../docs/ASC-Language-Specification-v0.1.md). Each source is a standalone compilation unit. Use `make -C runtime frontend-test` for syntax and semantic checks, and `make -C runtime conformance` to attempt native execution. The latter reports unsupported code generation as a failure. Use `make -C runtime test` for the supported CPU subset and direct runtime tests. Set `PYTHON=python3.14` if the default `python3` is older than 3.10.
 
 | Directory | Expected outcome |
 |---|---|

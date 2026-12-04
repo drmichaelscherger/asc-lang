@@ -1,17 +1,27 @@
 """Command-line driver for the ASC compiler."""
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 from pprint import pprint
 
+from llvm_codegen import emit_cpu_search_program
 from parser import parse_compilation_unit
 from semantic import SemanticResult, analyze
 
 
 def emit_program(unit: SemanticResult, *, target: str, output: Path, executable: Path) -> None:
-    """Placeholder for lowering the checked AST and building the executable."""
-    raise NotImplementedError(f"Code generation for target '{target}' is pending. Use --check or --dump-ast.")
+    """Emit LLVM IR and link it against the selected runtime."""
+    ir = emit_cpu_search_program(unit)
+    runtime = Path(__file__).resolve().parent.parent / "runtime"
+    subprocess.run(["make", "-s", "-C", str(runtime), "all"], check=True)
+    output.write_text(ir, encoding="utf-8")
+    subprocess.run([
+        "clang", "-Wno-override-module", "-x", "ir", str(output.resolve()),
+        "-x", "none", str(runtime / "build" / f"libasc_{target}.a"),
+        "-o", str(executable.resolve()),
+    ], check=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -45,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         emit_program(checked, target=args.target, output=args.output, executable=args.exe)
-    except NotImplementedError as error:
+    except (NotImplementedError, OSError, subprocess.CalledProcessError) as error:
         print(f"{cli.prog}: {error}", file=sys.stderr)
         return 1
     return 0
