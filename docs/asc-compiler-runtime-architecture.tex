@@ -286,15 +286,16 @@ The driver could eventually link the selected runtime automatically for
 
 \section{Repository and roadmap}
 Keep frontend modules for tokenization, parsing, AST, symbols, semantic
-analysis, ASC IR, optimization, and LLVM code generation alongside the
-compiler. The original proposal sketched a \texttt{compiler/} directory;
-the checkout uses \texttt{ascc/}, so a rename is unnecessary for this
-design. A proposed \texttt{runtime/} tree would contain
-\texttt{include/asc\_runtime.h}, \texttt{common/}, \texttt{cpu/},
-\texttt{cpu-simd/}, \texttt{gpu/}, \texttt{tests/}, and
-\texttt{CMakeLists.txt}. Keep integration cases in \texttt{test/} and
-retain \texttt{legacy-test/}, \texttt{archive/}, and \texttt{docs/}.
-Test the runtime independently with small C++ clients.
+analysis, ASC IR, optimization, and LLVM code generation under
+\texttt{compiler/}. The \texttt{runtime/} skeleton contains
+\texttt{include/}, \texttt{common/}, \texttt{cpu/}, \texttt{cpu-simd/},
+\texttt{gpu/}, and \texttt{tests/}.
+
+Place the proposed ABI header in \texttt{runtime/include/}. Add the planned
+\texttt{CMakeLists.txt} to \texttt{runtime/}. Keep ASC conformance programs in the top-level
+\texttt{tests/} and exercise the runtime with small C++ clients in
+\texttt{runtime/tests/}. Historical programs live in \texttt{legacy-test/}
+and \texttt{archive/}.
 \begin{center}
 \begin{tikzpicture}[node distance=4mm]
 \node[box] (a) {Scalar LLVM\\path};

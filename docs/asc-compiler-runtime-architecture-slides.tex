@@ -212,9 +212,10 @@ and offer \texttt{--emit-llvm} for IR-only output.
 \end{center}
 
 \begin{itemize}
-\item Extend \texttt{ascc/} with semantic analysis and ASC IR. Put the
-shared header and backend implementations in a proposed \texttt{runtime/}.
-\item Exercise the runtime with C++ callers and the compiler with ASC tests.
+\item Build on the front end in \texttt{compiler/} by adding ASC IR.
+Use the \texttt{runtime/} skeleton for the shared header and backends.
+\item Exercise the runtime with C++ clients in \texttt{runtime/tests/}
+and the compiler with ASC programs in the top-level \texttt{tests/}.
 Compare SIMD and CUDA against CPU within specification allowances.
 \item The ABI, layout, IR, and roadmap are proposed. The runtime could
 serve C++ clients and share compatible components with Rana.
