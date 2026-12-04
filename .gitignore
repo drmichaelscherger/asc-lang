@@ -1,72 +1,104 @@
-# Prerequisites
-*.d
+# Python bytecode, environments, and packaging
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.eggs/
+*.egg
+*.egg-info/
+dist/
+pip-wheel-metadata/
 
-# Compiled Object files
+# Python tests, coverage, and tooling
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# C/C++ dependencies, objects, and precompiled headers
+*.d
 *.slo
 *.lo
 *.o
 *.obj
-
-# Precompiled Headers
 *.gch
 *.pch
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+# C/C++ libraries, executables, and debug information
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+*.app/
+*.ilk
+*.pdb
+*.dwo
+*.dSYM/
+*.gcno
+*.gcda
+*.gcov
+*.profraw
+*.profdata
+
+# Build directories and generated CMake files
+[Bb]uild/
+[Bb]uild-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CTestTestfile.cmake
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Testing/
+.ninja_deps
+.ninja_log
+vcpkg_installed/
+
+# Generated legacy makefiles
+/archive/asc/**/Makefile
 
 # Fortran module files
 *.mod
 *.smod
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+# LaTeX auxiliary files, including Beamer and bibliography output
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.toc
+*.vrb
+_minted*/
 
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
+# Temporary files and system metadata
 *.tmp
 *.log
 *.bak
 *.swp
-__pycache__
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
 .cache/
-
-# othere
 .DS_Store
