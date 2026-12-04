@@ -317,13 +317,13 @@ A `string` value is a sequence of Unicode scalar values. String literals may con
 
 ### 5.1 Compilation units
 
-An ASC v0.1 compilation unit is the complete contents of its single source file and contains one or more top-level units: exactly one main program and zero or more procedures or functions. Procedures and functions cannot be nested.
+An ASC v0.1 compilation unit is the complete contents of its single source file and contains one or more top-level units: exactly one entry procedure and zero or more other procedures or functions. Procedures and functions cannot be nested. The runtime starts execution by invoking `procedure main()`. The reserved word `main` names the entry procedure, which requires empty parentheses, takes no arguments, and returns no value. ASC code cannot call it.
 
 ```text
-main program_name
+procedure main()
     declarations
     statements
-end;
+endprocedure;
 
 procedure procedure_name(scalar int value)
     declarations
@@ -866,7 +866,7 @@ Parameters are passed by value unless their declarations begin with `var`.
 
 One storage object cannot be passed to more than one `var` parameter in the same call. This prohibition applies to a scalar variable, an entire array, or a parallel field even if the written argument expressions use different subscripts. A compiler must diagnose the conflicting arguments.
 
-Procedures may use `return;` for early return. Functions use `return scalar_expression;`, and every normally reachable function path must return a value compatible with the declared scalar return type.
+Procedures may use `return;` for early return. In `main`, either `return;` or reaching `endprocedure;` completes program execution. Functions use `return scalar_expression;`, and every normally reachable function path must return a value compatible with the declared scalar return type.
 
 A procedure is invoked as a statement by writing its name followed by a parenthesized argument list and a semicolon. A function is invoked with the same parenthesized notation in an expression:
 
@@ -878,7 +878,7 @@ ok = writeln(stdout, "result = ", result);
 
 An argument for a value parameter may be any compatible expression. An argument for a `var` parameter must be a compatible assignable variable. Argument count, passing mode, type, scalar/parallel mode, and dimensions must match the selected routine declaration or predefined signature. A procedure call does not produce a value and cannot appear in an expression. A function call produces a value and cannot stand alone as a statement. Predefined and programmer-defined routines use the same call syntax.
 
-There are no forward routine declarations in ASC v0.1. A procedure or function may call itself directly, so direct recursion is permitted. A call to any other procedure or function may name only a routine whose complete declaration appears earlier in the source file. Consequently, a recursive call cycle involving two or more routines (for example, `a` calls `b` and `b` calls `a`) is prohibited and must be diagnosed at compile time.
+There are no forward routine declarations in ASC v0.1. A callable procedure or function may call itself directly, so direct recursion is permitted. A call to any other procedure or function may name only a routine whose complete declaration appears earlier in the source file. Consequently, a recursive call cycle involving two or more routines (for example, `a` calls `b` and `b` calls `a`) is prohibited and must be diagnosed at compile time.
 
 ### 9.4 Excluded historical constructs
 
@@ -960,7 +960,7 @@ An implementation extension must be disabled by default or must use syntax that 
 | Source and string text | UTF-8 source and output; strings contain Unicode scalar values with canonical control-character escaping and no normalization |
 | Complete lowercase reserved-word set | Required |
 | Lexical structure | Longest-token matching, ASCII white space, nested `/* ... */` comments, and no source-line or identifier-length limit |
-| Program organization | Exactly one source file and one `main`; no imports, inclusion, or separate compilation |
+| Program organization | Exactly one source file and one `procedure main()`; no imports, inclusion, or separate compilation |
 | Comparisons and logical operators | `== != < <= > >=` and `! && ^^ \|\|` are required modernizations |
 | Logical evaluation | Left-to-right scalar and masked parallel short-circuiting for `&&` and `\|\|`; `^^` evaluates both operands |
 | Arithmetic `- + * / %` | Required; `%` is a modernization |
@@ -993,7 +993,7 @@ An implementation extension must be disabled by default or must use syntax that 
 This fragment demonstrates confirmed surface syntax and core responder semantics. It is not a claim that every declaration detail is final.
 
 ```text
-main classify
+procedure main()
     scalar int selected_count;
     parallel int value[$];
     parallel int result[$];
@@ -1010,7 +1010,7 @@ main classify
 
         selected_count = count((value[$] >= 10) && (value[$] < 20));
     endsetscope;
-end;
+endprocedure;
 ```
 
 ## Appendix C. Normative EBNF grammar
@@ -1621,11 +1621,11 @@ declaration-section =
 scalar-return-type =
     "scalar", primitive-data-type ;
 
-main-program =
-    "main", identifier,
+entry-procedure =
+    "procedure", "main", "(", ")",
     declaration-section,
     statement-block,
-    "end", ";" ;
+    "endprocedure", ";" ;
 
 procedure-declaration =
     "procedure", identifier, parameter-list,
@@ -1641,7 +1641,7 @@ function-declaration =
     "endfunction", ";" ;
 
 top-level-unit =
-    main-program |
+    entry-procedure |
     procedure-declaration |
     function-declaration ;
 
@@ -1649,6 +1649,6 @@ compilation-unit =
     top-level-unit, { top-level-unit } ;
 ```
 
-A compilation unit is the complete contents of one ASC source file and contains at least one top-level unit. It constitutes the entire program; ASC v0.1 does not link multiple compilation units. Procedures and functions cannot be nested. Exactly one `main-program` is required. Declarations must precede the `statement-block` in each top-level unit and must be visible before use.
+A compilation unit is the complete contents of one ASC source file and contains at least one top-level unit. It constitutes the entire program; ASC v0.1 does not link multiple compilation units. Procedures and functions cannot be nested. Exactly one `entry-procedure` is required. Declarations are local to their top-level unit and must precede its `statement-block`. Names must be visible before use.
 
-A routine's own name is visible within its body, permitting direct recursion. Any other called routine must have a complete declaration earlier in the compilation unit; ASC v0.1 has no forward routine declaration. A call-graph cycle containing more than one routine is prohibited and must be diagnosed at compile time.
+A callable routine's own name is visible within its body, permitting direct recursion. Any other called routine must have a complete declaration earlier in the compilation unit; ASC v0.1 has no forward routine declaration. A call-graph cycle containing more than one routine is prohibited and must be diagnosed at compile time.

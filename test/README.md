@@ -1,6 +1,6 @@
 # ASC v0.1 conformance programs
 
-These programs were written from the [ASC v0.1 specification](../docs/ASC-Language-Specification-v0.1.md). Each source is a standalone compilation unit. The repository does not include an ASC compiler or runner yet.
+These programs were written from the [ASC v0.1 specification](../docs/ASC-Language-Specification-v0.1.md). Each source is a standalone compilation unit. The compiler front end supports syntax and semantic checks. Executable generation is pending.
 
 | Directory | Expected outcome |
 |---|---|
@@ -21,6 +21,7 @@ Run each program in a fresh working directory. `files_and_append` and `evaluatio
 | Inclusive scalar loops, scalar pre-test and post-test loops, responder snapshots and reevaluation, both parallel post-test conditions, stable `get` and consuming `next` | `scalar_loops`, `selection_and_iteration`, and traversal rejects |
 | Associations, atomic row initialization, projected writes, allocation under an existing scope, release and exclusive membership | `allocation_and_release` and association rejects |
 | Procedures, scalar-returning functions, value and `var` parameters, direct recursion, returns and call validation | `arrays_and_calls`, `parallel_parameters`, and routine rejects |
+| Entry procedure, earlier helper calls, early exit, and entry declaration and call restrictions | `entry_procedure` and entry procedure rejects |
 | Mathematical, character and conversion built-ins, scalar/parallel mode propagation, responder counts and value reductions | `builtins`, `value_reductions`, and the corresponding fatal tests |
 | Standard input and output, stream inquiries, files, transactional scalar reads, collective transfers, failure handling and output formatting | `scalar_streams`, `eof_and_eoln`, `files_and_append`, `collective_streams`, `collective_eof` |
 

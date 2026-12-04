@@ -56,7 +56,7 @@
     "routine-declarations": {
       "patterns": [
         {
-          "match": "\\b(main|procedure|function)\\s+([A-Za-z][A-Za-z0-9_]*)",
+          "match": "\\b(procedure|function)\\s+([A-Za-z][A-Za-z0-9_]*)",
           "captures": {
             "1": { "name": "keyword.declaration.asc" },
             "2": { "name": "entity.name.function.asc" }

@@ -85,8 +85,6 @@ def _expression_list(
 
 def parse_top_level_unit(tokens: list[Token], index: int) -> tuple[ast.TopLevelUnit, int]:
     kind = _kind(tokens, index)
-    if kind == "MAIN":
-        return parse_main_program(tokens, index)
     if kind == "PROCEDURE":
         return parse_procedure_declaration(tokens, index)
     if kind == "FUNCTION":
@@ -103,37 +101,40 @@ def parse_compilation_unit(
     has_main = False
     index = 0
     while index < len(tokens):
-        if tokens[index].kind not in ("MAIN", "PROCEDURE", "FUNCTION"):
+        if tokens[index].kind not in ("PROCEDURE", "FUNCTION"):
             raise _expected(tokens, index, "a top-level unit")
         unit, next_index = parse_top_level_unit(tokens, index)
         if not index < next_index <= len(tokens):
             raise RuntimeError("Top-level unit parser returned an invalid token index")
         if isinstance(unit, ast.MainProgram):
             if has_main:
-                raise SyntaxError(f"Duplicate main program at index {tokens[index].pos}")
+                raise SyntaxError(f"Duplicate entry procedure at index {tokens[index].pos}")
             has_main = True
         units.append(unit)
         index = next_index
     if not has_main:
-        raise SyntaxError("Expected exactly one main program")
+        raise SyntaxError("Expected exactly one 'procedure main()'")
     return ast.CompilationUnit(tuple(units))
-
-
-def parse_main_program(tokens: list[Token], index: int) -> tuple[ast.MainProgram, int]:
-    name, index = _identifier(tokens, _expect(tokens, index, "MAIN"))
-    declarations, index = parse_declaration_section(tokens, index)
-    body, index = parse_statement_block(tokens, index, "END")
-    return ast.MainProgram(name, declarations, body), _expect(tokens, index, "SEMICOLON")
 
 
 def parse_procedure_declaration(
     tokens: list[Token], index: int
-) -> tuple[ast.ProcedureDeclaration, int]:
-    name, index = _identifier(tokens, _expect(tokens, index, "PROCEDURE"))
-    parameters, index = parse_parameter_list(tokens, index)
+) -> tuple[ast.ProcedureDeclaration | ast.MainProgram, int]:
+    index = _expect(tokens, index, "PROCEDURE")
+    is_entry = _kind(tokens, index) == "MAIN"
+    if is_entry:
+        name = "main"
+        parameters = ()
+        index = _expect(tokens, _expect(tokens, index + 1, "LPAREN"), "RPAREN")
+    else:
+        name, index = _identifier(tokens, index)
+        parameters, index = parse_parameter_list(tokens, index)
     declarations, index = parse_declaration_section(tokens, index)
     body, index = parse_statement_block(tokens, index, "ENDPROCEDURE")
-    return ast.ProcedureDeclaration(name, parameters, declarations, body), _expect(tokens, index, "SEMICOLON")
+    index = _expect(tokens, index, "SEMICOLON")
+    if is_entry:
+        return ast.MainProgram(name, declarations, body), index
+    return ast.ProcedureDeclaration(name, parameters, declarations, body), index
 
 
 def parse_function_declaration(
@@ -384,6 +385,8 @@ def parse_statement(tokens: list[Token], index: int) -> tuple[ast.Statement, int
 
 def parse_simple_statement(tokens: list[Token], index: int) -> tuple[ast.Statement, int]:
     kind = _kind(tokens, index)
+    if kind == "MAIN" and _kind(tokens, index + 1) == "LPAREN":
+        raise SyntaxError(f"The entry procedure cannot be called at index {tokens[index].pos}")
     if kind == "RELEASE":
         return parse_release_statement(tokens, index)
     if kind == "RETURN":
