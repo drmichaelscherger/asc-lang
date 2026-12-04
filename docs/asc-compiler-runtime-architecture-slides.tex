@@ -1,0 +1,224 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Boadilla}
+
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,matrix}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true}
+\tikzset{box/.style={draw=blue!60!black,fill=blue!6,rounded corners,
+  align=center,minimum height=8mm,inner sep=5pt},
+  flow/.style={-{Stealth},thick,draw=blue!60!black},
+  ascmatrix/.style={matrix of nodes,ampersand replacement=\&,nodes in empty cells,
+    nodes={draw=blue!40,minimum height=6mm,minimum width=7mm,font=\small},
+    column sep=-\pgflinewidth,row sep=-\pgflinewidth}}
+\title{ASC Compiler and Runtime Architecture}
+\author{}
+\date{Design proposal}
+
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+\begin{frame}{A hybrid compiler and runtime}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 8mm]
+\node[box] (front) {ASC source\\Lexer, parser, AST};
+\node[box,right=of front] (ir) {Semantic analysis\\and ASC IR};
+\node[box,right=of ir] (llvm) {LLVM IR\\Scalar code + calls};
+\node[box,below=of llvm] (link) {Clang driver\\Native executable};
+\node[box,left=of link] (rt) {C ABI runtime\\CPU / SIMD / CUDA};
+\draw[flow] (front)--(ir);
+\draw[flow] (ir)--(llvm);
+\draw[flow] (llvm)--(link);
+\draw[flow] (rt)-- node[above,font=\scriptsize]{link} (link);
+\end{tikzpicture}
+\end{center}
+
+LLVM handles scalar expressions, assignments, calls, and control flow.
+The runtime owns PE storage, masks, search, broadcasts, initial parallel
+arithmetic and assignment, reductions, selection, and device coordination.
+
+\end{frame}
+\begin{frame}{One logical row per processing element}
+\begin{center}
+\begin{tikzpicture}
+\matrix[ascmatrix] (pe) {
+PE \& Local fields \\
+0 \& $x_0,y_0,z_0$ \\
+1 \& $x_1,y_1,z_1$ \\
+$\vdots$ \& $\vdots$ \\
+7 \& $x_7,y_7,z_7$ \\
+};
+\matrix[ascmatrix,right=13mm of pe] (soa) {
+$x$ \& $x_0$ \& $x_1$ \& $x_2$ \& $x_3$ \& $x_4$ \& $x_5$ \& $x_6$ \& $x_7$ \\
+$y$ \& $y_0$ \& $y_1$ \& $y_2$ \& $y_3$ \& $y_4$ \& $y_5$ \& $y_6$ \& $y_7$ \\
+$z$ \& $z_0$ \& $z_1$ \& $z_2$ \& $z_3$ \& $z_4$ \& $z_5$ \& $z_6$ \& $z_7$ \\
+};
+\node[above=1mm of pe,font=\small] {Logical PE memory};
+\node[above=1mm of soa,font=\small] {Physical structure of arrays};
+\draw[flow] (pe)--(soa);
+\end{tikzpicture}
+\end{center}
+
+Each physical column is contiguous across PEs. That supports sequential
+scans, SIMD loads and stores, and coalesced GPU access. Association row
+identity is preserved across fields.
+
+\end{frame}
+\begin{frame}[fragile]{An opaque context behind a C ABI}
+\begin{lstlisting}
+typedef struct asc_context asc_context;
+
+asc_context* asc_init(int64_t num_pes);
+void asc_finalize(asc_context*);
+void asc_save_responders(asc_context*);
+void asc_restore_responders(asc_context*);
+int64_t asc_count_responders(asc_context*);
+int32_t asc_any_responders(asc_context*); /* 0 or 1 */
+\end{lstlisting}
+
+Use \texttt{extern "C"} in the C++ header. The context owns PE storage,
+masks, saved scopes, and backend state. Specify buffer lifetimes and error
+handling at the ABI boundary.
+
+\end{frame}
+\begin{frame}[fragile]{Lower masked arithmetic to a runtime call}
+\begin{lstlisting}
+z = x + y;
+\end{lstlisting}
+\begin{lstlisting}
+declare void @asc_add_i64(ptr, ptr, ptr, ptr)
+
+; Inside a generated function:
+call void @asc_add_i64(ptr %ctx, ptr %z, ptr %x, ptr %y)
+\end{lstlisting}
+
+\begin{itemize}
+\item CPU loops over participating PEs and adds modulo $2^{64}$.
+\item CPU-SIMD handles blocks with masked stores and guarded tails.
+\item CUDA distributes lanes across threads and guards by bounds and mask.
+\end{itemize}
+Inactive destinations keep their values.
+
+\end{frame}
+\begin{frame}[fragile]{A search narrows the current responder set}
+\begin{center}
+\begin{tikzpicture}
+\matrix[ascmatrix,nodes={draw=blue!40,minimum height=6mm,minimum width=7mm,
+  font=\small},column 5/.style={nodes={fill=orange!22}}] {
+PE \& 0 \& 1 \& 2 \& 3 \& 4 \& 5 \& 6 \& 7 \\
+$x$ \& 7 \& 14 \& 10 \& 21 \& 3 \& 12 \& 25 \& 8 \\
+Incoming \& 1 \& 1 \& 1 \& 0 \& 1 \& 1 \& 1 \& 1 \\
+Outgoing \& 0 \& 1 \& 0 \& 0 \& 0 \& 1 \& 1 \& 0 \\
+};
+\end{tikzpicture}
+\end{center}
+\begin{lstlisting}
+call void @asc_search_gt_i64(ptr %ctx, ptr %x, i64 10)
+\end{lstlisting}
+
+The new mask is the incoming mask AND the predicate $x>10$. PEs 1, 5,
+and 6 respond. PE 3 stays inactive despite passing the predicate.
+
+\end{frame}
+\begin{frame}{Preserve responder and scalar semantics}
+
+\begin{itemize}
+\item In a parallel \texttt{if}, form both partitions within the incoming
+set, execute then before else, and restore the enclosing mask.
+\item In a nonempty masked block, scalar statements execute once. Skip
+empty masked blocks. Scalar existence tests and responder iteration
+follow their construct-specific rules.
+\item Select an arbitrary eligible responder where allowed. Follow the
+specification for empty reductions, ties, integer wrapping, canonical NaNs,
+and fatal errors in active lanes.
+\item Preserve observation order on GPU, including reads of counts and
+retrieved values. Backend costs depend on hardware.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Keep associative operations explicit through lowering}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 5mm, every node/.append style={font=\small}]
+\node[box] (ast) {Typed AST};
+\node[box,right=of ast] (ir) {ASC IR\\Operations and masks};
+\node[box,right=of ir] (opt) {ASC optimization\\Check effects and order};
+\node[box,below left=8mm and -4mm of opt] (call) {LLVM calls\\Runtime primitives};
+\node[box,below right=8mm and -4mm of opt] (inline) {Direct lowering\\Loops / vectors / kernels};
+\draw[flow] (ast)--(ir);
+\draw[flow] (ir)--(opt);
+\draw[flow] (opt.south)--(call.north);
+\draw[flow] (opt.south)--(inline.north);
+\end{tikzpicture}
+\end{center}
+\begin{lstlisting}
+%mask = asc.current_responders
+asc.parallel_add %z, %x, %y, %mask
+%new_mask = asc.search_gt %x, 10, %mask
+asc.set_responders %new_mask
+%count = asc.count_responders %new_mask
+\end{lstlisting}
+
+\end{frame}
+\begin{frame}{Fuse compatible operations into one masked pass}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 6mm]
+\node[box] (add) {Add\\Parallel temp 1};
+\node[box,right=of add] (sub) {Subtract\\Parallel temp 2};
+\node[box,right=of sub] (mul) {Multiply\\Write $z$};
+\node[box,below=of sub] (fuse) {One masked pass\\$z_i=(a_i+b_i)(c_i-d_i)$};
+\draw[flow] (add)--(sub);
+\draw[flow] (sub)--(mul);
+\draw[flow] (sub)-- node[right,font=\scriptsize]{legal fusion} (fuse);
+\end{tikzpicture}
+\end{center}
+
+For \texttt{z = (a + b) * (c - d)}, three passes, two temporary arrays,
+and up to three launches can become one pass with register intermediates
+and one potential launch. Check masks, aliasing, errors, numerical behavior,
+and observable effects first.
+
+\end{frame}
+\begin{frame}[fragile]{Link the selected backend}
+\begin{lstlisting}
+asc --target=cpu example.asc -o cpu.ll
+clang++ cpu.ll libasc_cpu.a -o example-cpu
+./example-cpu
+
+asc --target=cpu-simd example.asc -o simd.ll
+clang++ simd.ll libasc_simd.a -o example-simd
+./example-simd
+\end{lstlisting}
+
+The proposed CUDA archive, \texttt{libasc\_gpu.a}, also needs CUDA
+libraries and may need device linking. The driver could automate linking
+and offer \texttt{--emit-llvm} for IR-only output.
+
+\end{frame}
+\begin{frame}{Build a CPU reference before adding optimized backends}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[box] (a) {Scalar LLVM\\path};
+\node[box,right=of a] (b) {ASC IR + CPU\\reference slice};
+\node[box,right=of b] (c) {Responder\\constructs};
+\node[box,right=of c] (d) {SIMD, then\\CUDA};
+\node[box,right=of d] (e) {Measure and\\fuse};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--(c);
+\draw[flow] (c)--(d);
+\draw[flow] (d)--(e);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item Extend \texttt{ascc/} with semantic analysis and ASC IR. Put the
+shared header and backend implementations in a proposed \texttt{runtime/}.
+\item Exercise the runtime with C++ callers and the compiler with ASC tests.
+Compare SIMD and CUDA against CPU within specification allowances.
+\item The ABI, layout, IR, and roadmap are proposed. The runtime could
+serve C++ clients and share compatible components with Rana.
+\end{itemize}
+
+\end{frame}
+\end{document}
